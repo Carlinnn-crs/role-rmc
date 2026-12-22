@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolê RMC – Agenda de Campinas e Região</title>
+<meta name="theme-color" content="#0f0d14">
+<meta name="description" content="Shows, bailes, festas, comida e lugares em Campinas e região, atualizado todo dia.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rolê RMC">
+<style>
+  #splash{position:fixed;inset:0;z-index:9999;background:#0f0d14;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+  #splash img{width:min(78vw,380px);height:auto}
+  #splash.off{opacity:0;pointer-events:none}
+  #getapp{display:none;align-items:center;gap:12px;background:#1a1722;border:1px solid #2e2939;border-radius:16px;padding:12px 14px;margin:8px 0 4px}
+  #getapp img{width:44px;height:44px;border-radius:12px}
+  #getapp b{display:block;font-size:14px}
+  #getapp span{font-size:12px;color:#a59fb3}
+  #getapp a{margin-left:auto;background:#ff3d8b;color:#fff;font-weight:800;font-size:13px;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0d14; --card:#1a1722; --card2:#221e2c; --line:#2e2939;
+    --tx:#f3f0f7; --mut:#a59fb3; --acc:#ffcc00; --pink:#ff3d8b;
+    --funk:#ff3d8b; --sert:#f59e0b; --pop:#38bdf8; --rock:#a3a3a3; --samba:#22c55e; --festa:#c084fc; --rodeio:#d97706; --cult:#2dd4bf; --food:#fb7185;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{padding:28px 18px 10px;max-width:880px;margin:0 auto}
+  h1{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,7vw,48px);margin:0;letter-spacing:-.5px;line-height:1}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--mut);margin:8px 0 0;font-size:14px}
+  main{max-width:880px;margin:0 auto;padding:0 18px 80px}
+  .bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:12px 0 14px}
+  .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font:600 13px Inter;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--acc);color:#111;border-color:var(--acc)}
+  .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);padding:10px 12px;border-radius:12px;font:500 14px Inter}
+  input[type=search]{flex:1;min-width:180px}
+  .btn{background:var(--pink);color:#fff;border:0;padding:10px 14px;border-radius:12px;font:700 14px Inter;cursor:pointer}
+  .btn.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+  .day{margin-top:22px}
+  .dayhead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .dnum{font-family:"Archivo Black";font-size:30px;line-height:1}
+  .dtxt{color:var(--mut);font-weight:600;text-transform:capitalize}
+  .today{background:var(--acc);color:#111;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px}
+  .ev{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+  .ev h3{margin:0;font-size:17px;line-height:1.25}
+  .meta{color:var(--mut);font-size:13.5px;line-height:1.5}
+  .meta b{color:var(--tx);font-weight:600}
+  .tag{align-self:start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);padding:4px 8px;border-radius:6px;white-space:nowrap}
+  .free{color:#22c55e;font-weight:700}
+  .links{grid-column:1/-1;display:flex;gap:14px;margin-top:4px;font-size:13px}
+  .links a{color:var(--acc);text-decoration:none;font-weight:600}
+  .links button{background:none;border:0;color:var(--mut);font:600 13px Inter;cursor:pointer;padding:0}
+  .empty{color:var(--mut);text-align:center;padding:40px 10px}
+  .note{background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:22px;font-size:14px;color:var(--mut);line-height:1.55}
+  .note b{color:var(--tx)}
+  .note h4{margin:0 0 6px;color:var(--rodeio);font-size:15px}
+  dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(440px,92vw)}
+  dialog::backdrop{background:#000a}
+  dialog form{display:grid;gap:10px}
+  dialog label{font-size:12px;color:var(--mut);font-weight:600;display:grid;gap:4px}
+  .count{color:var(--mut);font-size:13px;margin-top:6px}
+  /* Semana */
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .sec-h h2{font-family:"Archivo Black";font-size:22px;margin:0}
+  .sec-h small{color:var(--mut);font-size:12px}
+  .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .wk{flex:0 0 220px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px 14px}
+  .wk .when{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--c)}
+  .wk h4{margin:6px 0 4px;font-size:15px;line-height:1.25}
+  .wk p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.4}
+  /* Portal de notícias */
+  .ntabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+  .ntab{background:none;border:0;color:var(--mut);font:700 14px Inter;padding:8px 0;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  .ntab.on{color:var(--tx);border-color:var(--acc)}
+  .ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .nc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .nc.feat{grid-column:1/-1;background:linear-gradient(135deg,var(--card2),var(--card));padding:22px}
+  .nc.feat h3{font-size:22px}
+  .kick{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--c)}
+  .nc h3{margin:0;font-size:17px;line-height:1.3;font-family:Inter;font-weight:700}
+  .nc p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+  .byline{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+  .byline a{color:var(--acc);font-weight:700;text-decoration:none}
+  .valid{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:700;padding:2px 6px;border-radius:5px;font-size:11px}
+  .ptag{font-size:11px;font-weight:700;color:var(--tx);background:var(--card2);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+  /* Ações do evento */
+  .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .act{background:var(--card2);border:1px solid var(--line);color:var(--tx);font:600 12.5px Inter;padding:7px 10px;border-radius:999px;text-decoration:none;cursor:pointer}
+  .act.wa{background:#25d366;border-color:#25d366;color:#06240f}
+  .star{background:none;border:1px solid var(--line);color:var(--mut);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+  .star.on{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent)}
+  /* Mapa */
+  .mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .mapbox svg{width:100%;height:auto;display:block}
+  .road{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+  .dot0{fill:#3a3446}
+  .lbl0{fill:#6f6880;font:500 14px Inter;text-anchor:middle}
+  .city{cursor:pointer}
+  .city circle{fill:color-mix(in srgb,var(--pink) 75%,transparent);stroke:var(--pink);stroke-width:2}
+  .city.on circle{fill:var(--acc);stroke:var(--acc)}
+  .city .num{fill:#fff;font:800 17px Inter;text-anchor:middle}
+  .city.on .num{fill:#111}
+  .city .lbl{fill:var(--tx);font:700 17px Inter;text-anchor:middle}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--acc);color:#111;font:700 14px Inter;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:20;pointer-events:none;max-width:90vw;text-align:center}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  footer{color:var(--mut);font-size:12px;margin-top:40px;line-height:1.6}
+  footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icons/logo-lobato-tecnologia.png" alt="Rolê RMC – criado por lobato.tecnologia"></div>
+
+<header>
+  <h1>ROLÊ <span>RMC</span></h1>
+  <p class="sub">Shows, bailes, festas, comida e rodeios em Campinas, Piracicaba, Limeira, Jundiaí e região. Atualizado 2x por dia · última vez: <span id="upd"></span>.</p>
+
+<div id="getapp"><img src="icons/icon-192.png" alt=""><div><b>Baixe o app Rolê RMC</b><span>Android · grátis · atualiza sozinho</span></div>
+<a href="https://github.com/Carlinnn-crs/role-rmc/releases/latest/download/RoleRMC.apk">Baixar</a></div>
+</header>
+<main>
+  <div class="bar">
+    <div class="row" id="months"></div>
+    <div class="row" id="cats" style="margin-top:6px"></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar artista, lugar…">
+      <select id="city"></select>
+      <input type="date" id="date" title="Ver um dia específico">
+      <button class="btn" id="addBtn">+ Evento</button>
+    </div>
+    <div class="row" id="quick" style="margin-top:8px"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <section id="week"></section>
+  <section id="news"></section>
+  <section id="places"></section>
+  <section id="map"></section>
+  <div class="sec-h"><h2>📅 Agenda completa</h2><small>use os filtros acima</small></div>
+  <div id="list"></div>
+
+  <div class="note" id="rodeoNote">
+    <h4>🤠 E os rodeios?</h4>
+    A temporada de rodeios da região vai de <b>abril a setembro</b>, então não há festa do peão grande em nov/dez. As datas de 2027 já começaram a sair:
+    <b>Paulínia</b> 9–17 abr (Parque Brasil 500) · <b>Americana</b> 4–13 jun (Parque de Eventos do CCA) · <b>Jaguariúna Rodeo Festival</b> 17, 18, 24 e 25 set (Red Eventos).
+    Em Americana, <b>Jorge & Mateus</b> abrem a lista de atrações (12 jun), com ingressos já à venda; as demais festas ainda não anunciaram atrações. As festas já estão na agenda; filtre por <b>Rodeio</b> para ver.
+  </div>
+
+  <footer>
+    As informações vêm de sites de agenda e notícias (Sympla, ACidade ON, Campinas.com.br, Songkick, Bandsintown, sites das casas). Datas e horários podem mudar: confirme no link do evento antes de sair de casa.<br>
+    Eventos que você adiciona e favoritos ficam salvos só neste navegador.<br>
+    📱 <b style="color:var(--tx)">Quer um ícone no celular?</b> No Chrome (Android), toque em ⋮ e depois em "Adicionar à tela inicial". No Safari (iPhone), toque em Compartilhar e depois em "Adicionar à Tela de Início".
+    <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);text-align:center">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mut)">CRIADO POR</div>
+      <div style="display:inline-block;margin-top:8px;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,#ff3d8b,#7326bf);color:#fff;font:800 16px Inter">lobato.tecnologia</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--mut)">Feito com carinho para quem curte o rolê na RMC 💛</div>
+    </div>
+  </footer>
+</main>
+
+<div id="toast"></div>
+<dialog id="copyDlg">
+  <h3 style="margin:0 0 8px">Copie o texto abaixo</h3>
+  <textarea readonly style="width:100%;height:160px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px Inter"></textarea>
+  <div style="text-align:right;margin-top:10px"><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></div>
+</dialog>
+<dialog id="dlg">
+  <form id="f">
+    <h3 style="margin:0">Adicionar evento</h3>
+    <label>Nome / artista<input name="t" required></label>
+    <label>Data<input name="d" type="date" required></label>
+    <label>Horário<input name="h" placeholder="22h"></label>
+    <label>Local<input name="l" required></label>
+    <label>Cidade<input name="c" required value="Campinas"></label>
+    <label>Tipo<select name="k" id="kSel"></select></label>
+    <label>Link (opcional)<input name="u" type="url"></label>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+      <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+      <button class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const CATS = {
+  funk:{n:"Funk / Rap / Trap",c:"var(--funk)"},
+  sert:{n:"Sertanejo",c:"var(--sert)"},
+  pop:{n:"Pop / MPB",c:"var(--pop)"},
+  rock:{n:"Rock",c:"var(--rock)"},
+  samba:{n:"Samba / Pagode",c:"var(--samba)"},
+  festa:{n:"Festa / Balada",c:"var(--festa)"},
+  rodeio:{n:"Rodeio",c:"var(--rodeio)"},
+  cult:{n:"Cultura / Família",c:"var(--cult)"},
+  comida:{n:"Comida",c:"var(--food)"}
+};
+const S = {
+  sympla:"https://www.sympla.com.br/eventos/campinas-sp",
+  vibe:"https://www.vibeindex.com.br/events/campinas-sp",
+  songkick:"https://www.songkick.com/metro-areas/27001-brazil-campinas",
+  bit:"https://www.bandsintown.com/c/campinas-brazil",
+  multi:"https://multiarenacampinas.com.br/",
+  brasuca:"https://brasucamulticultural.com.br/",
+  horto:"https://www.acidadeon.com/campinas/lazer-e-cultura/hortolandia-recebe-shows-de-thiaguinho-criolo-samuel-rosa-e-mano-brown-em-2026/",
+  ivete:"https://www.acidadeon.com/campinas/lazer-e-cultura/veja-quais-shows-ja-estao-confirmados-na-regiao-em-2026/",
+  eventoon:"https://www.eventoon.com.br/cidade/campinas-sp",
+  cfacil:"https://www.campinasfacil.com.br/agenda/",
+  cbr:"https://campinas.com.br/cultura/",
+  agenda:"https://agendaculturalcampinas.com.br/",
+  sbo:"https://portalatualidade.com.br/noticia/15915/santa-barbara-doeste-bate-recorde-em-cultura-2025-e-anuncia-eventos-para-2026"
+};
+// ==== NEWS START ==== (cat: comida|promo|noticia; t=manchete; x=resumo escrito com palavras próprias; src=nome da fonte; pub=data da publicação AAAA-MM-DD; ate=válido até AAAA-MM-DD ou ""; u=link; feat:true = destaque)
+const NEWS = [
+  {cat:"noticia",feat:true,t:"Verão começa hoje com El Niño e deve ser mais quente e chuvoso que o normal no interior",x:"A estação começa às 17h50 desta segunda (21) e vai até 20 de março. A previsão conjunta de Inmet, Cptec/Inpe e Funceme indica temperaturas até 2 °C acima da média no Sudeste e chuva acima do normal no interior paulista, com risco de alagamentos e deslizamentos em episódios mais longos. Em Campinas, a chuva de dezembro já chegou a 196 mm até o dia 19, quase toda a média do mês.",src:"ACidade ON",pub:"2026-12-21",ate:"",u:"https://www.acidadeon.com/campinas/cotidiano/mais-calor-ou-chuva-veja-como-sera-o-verao-no-interior-de-sp/"},
+  {cat:"comida",t:"Cervejaria de Paulínia amplia produção em 140% e lança Session IPA sem glúten",x:"A Triple B, que reúne as cervejarias Bierinbox e Blacaman, passou de 25 mil para 60 mil litros por mês na fábrica de Paulínia. A novidade da linha é a Bzero, Session IPA sem glúten, low carb e com até 0,5% de álcool. As cervejas estão em cerca de 300 pontos da região, e a Blacaman tem tap house em Barão Geraldo.",src:"Campinas.com.br",pub:"2026-12-16",ate:"",u:"https://campinas.com.br/gastronomia/2026/12/triple-b-anuncia-expansao-amplia-capacidade-produtiva-das-cervejarias-bierinbox-e-blacaman-e-lanca-novas-cervejas/"},
+  {cat:"noticia",t:"Prefeitura de Campinas fecha nos feriados de Natal e Ano Novo; parques e coleta param",x:"O atendimento administrativo vai só até o meio-dia nos dias 24 e 31 e volta nas segundas, 28 de dezembro e 4 de janeiro. Pronto-socorro, UPAs, Samu e Defesa Civil (199) funcionam normalmente. Nos dias 25 e 1º, parques e bosques ficam fechados e não há coleta domiciliar nem varrição.",src:"VTV News",pub:"2026-12-21",ate:"2027-01-04",u:"https://vtvnews.com.br/campinas-e-regiao/campinas-horarios-servicos-municipais-natal-ano-novo-cc/"},
+  {cat:"noticia",t:"Savegnago abre loja-conceito de R$ 40 milhões no Parque Dom Pedro",x:"Inaugurada na quinta (17), a oitava unidade da rede em Campinas tem 3,2 mil m² de área de vendas, padaria de pães artesanais, rotisseria, empório de frios, adega e floricultura. São 26 caixas, dez deles de autoatendimento, e mais de 200 vagas diretas. É também a primeira loja do grupo a testar a escala 12x36 para operadores.",src:"Giro News",pub:"2026-12-18",ate:"",u:"https://gironews.com/atacado-cash-carry/savegnago-reune-seus-principais-conceitos-de-loja-em-flagship-de-r-40-milhoes-em-campinas-sp/"},
+  {cat:"promo",t:"Procon de Campinas acha diferença de até 141% no preço de itens da ceia entre supermercados",x:"A pesquisa comparou 48 produtos em seis supermercados da cidade entre 1º e 14 de dezembro. O quilo da melancia variou de R$ 2,48 a R$ 5,99, o pêssego nacional de R$ 8,90 a R$ 17,90, a caixa de leite condensado de R$ 6,89 a R$ 10,99 e o panetone de gotas de chocolate (400 g) de R$ 23,95 a R$ 35,99. A tabela completa, mercado por mercado, está no site do Procon Campinas.",src:"Rápido no Ar",pub:"2026-12-16",ate:"2026-12-24",u:"https://rapidonoar.com.br/pesquisa-de-precos-dos-produtos-da-ceia-de-natal-e-publicada-pelo-procon-de-campinas/"},
+  {cat:"comida",t:"McDonald's lança o Chester Club e Firehouse Subs tem sanduíche especial de Natal",x:"Desde 8 de dezembro, o McDonald's vende por tempo limitado o Chester Club, sanduíche com peito de Chester servido em combo com a Coca-Cola Berry Berry, versão sem açúcar com framboesa. A Firehouse Subs tem o Sub Especial de Natal, com peru, frango, bacon e provolone, em três tamanhos; a geleia de maçã com canela é vendida à parte, em pote de 100 g por R$ 6,90. As redes não divulgaram data de término.",src:"Exame",pub:"2026-12-14",ate:"",u:"https://exame.com/marketing/redes-de-fast-food-apostam-em-itens-da-ceia-de-natal-para-atrair-consumidores-em-dezembro/"},
+  {cat:"noticia",t:"Obras da futura estação do Trem Intermetropolitano começam em Valinhos",x:"A concessionária TIC Trens instalou tapumes e montou o canteiro de obras atrás da atual Estação Ferroviária de Valinhos, na Rua 12 de Outubro. A estação será modernizada, com novos acessos, mezaninos, passagem em desnível e plataformas adaptadas ao novo trem. O TIM vai ligar Campinas a Jundiaí, com paradas em Valinhos, Vinhedo e Louveira, e tem início de operação previsto para 2029.",src:"ACidade ON",pub:"2026-12-17",ate:"",u:"https://www.acidadeon.com/campinas/cotidiano/trem-intermetropolitano-obras-comecam-em-estacao-ferroviaria/"},
+  {cat:"comida",t:"Bom Prato serve almoço de Natal por R$ 1 em Campinas, Sumaré e Limeira",x:"Na quinta, 24 de dezembro, os restaurantes do programa servem um cardápio especial a partir das 11h, com atendimento preferencial às 10h30. Em Campinas e Sumaré, o prato é coxa e sobrecoxa assada com molho de castanhas, farofa e salada coleslaw, com pudim de sobremesa; em Limeira, tender ao molho de laranja com chocotone. Não haverá jantar nesse dia.",src:"ACidade ON",pub:"2026-12-18",ate:"2026-12-24",u:"https://www.acidadeon.com/campinas/cotidiano/bom-prato-tera-almoco-especial-de-natal-veja-dia-e-cardapio/"},
+  {cat:"noticia",t:"Rodoviária de Jundiaí espera mais de 46 mil passageiros nas festas",x:"Cerca de 2 mil ônibus devem atender a demanda no período de Natal e Ano Novo. A orientação é comprar a passagem com antecedência e só pelos canais oficiais, chegar ao terminal 30 minutos antes e conferir se o bilhete tem o QR Code de embarque. Remarcação ou reembolso podem ser pedidos à empresa até três horas antes da viagem.",src:"Tribuna de Jundiaí",pub:"2026-12-16",ate:"2027-01-05",u:"https://tribunadejundiai.com.br/noticias/rodoviaria-de-jundiai-passageiros-festas-fim-de-ano/"},
+  {cat:"noticia",t:"Piracicaba terá Réveillon gratuito no Engenho Central, com shows e fogos sem estampido",x:"A festa da virada ocupa o Grande Pátio do Engenho Central a partir das 19h do dia 31, com samba, bloco afro, show de Aninha Barros e DJ depois da meia-noite. A queima de fogos será silenciosa e haverá praça de alimentação; coolers e garrafas de vidro estão proibidos.",src:"Piranot",pub:"2026-12-21",ate:"2026-12-31",u:"https://www.piranot.com.br/2026/12/21/noticias/brasil/estado-sao-paulo/interior/rmp/piracicaba-noticias/engenho-central-de-piracicaba-vai-sediar-festa-de-reveillon-no-dia-31/"},
+  {cat:"noticia",t:"Quatro ruas do Jardim Campo Belo passam a ter mão única a partir desta terça",x:"A mudança vale desde as 10h de hoje (22) em vias que passam por baixo da Rodovia Miguel Melhado Campos (SP-324), entre elas a Avenida Naudir Pereira de Souza e as ruas Jerônimo Mendonça, Augusto Grespan e Ângelo Frata. Motoristas devem ficar atentos à nova sinalização.",src:"ACidade ON",pub:"2026-12-21",ate:"",u:"https://www.acidadeon.com/campinas/cotidiano/quatro-ruas-passam-a-ter-sentido-unico-a-partir-desta-terca-veja-quais/"},
+  {cat:"promo",t:"Galaxy S26 de 512 GB fica R$ 3,1 mil mais barato na loja da Samsung antes do Natal",x:"O desconto de 33% vale para pagamento no Pix, sem cupom, na loja oficial da marca; no cartão, o parcelamento vai até 18 vezes sem juros, com outras condições. A oferta não tem prazo definido e o preço pode mudar a qualquer momento.",src:"ND Mais",pub:"2026-12-21",ate:"",u:"https://ndmais.com.br/vitrine/samsung-galaxy-s26-512gb-desconto-natal/"},
+];
+// ==== NEWS END ====
+// ==== PLACES START ==== (guia de lugares; k=balada|bar|restaurante|padaria; n=nome; b=bairro; c=cidade; end=endereço ou ""; x=descrição curta; tags=[...]; u=link da fonte)
+const PLACES = [
+  // BALADAS
+  {k:"balada",n:"Duck Campinas",b:"Cambuí",c:"Campinas",end:"Rua Sampainho, 282",x:"Balada com rooftop ao ar livre. Programação: quinta pagode, sexta eletrônico e sábado black e funk.",tags:["funk","pagode","rooftop"],u:"https://www.tiktok.com/@grandecampinas/video/7494045690536955191"},
+  {k:"balada",n:"Milk Club",b:"Cambuí",c:"Campinas",end:"",x:"Uma das baladas mais populares da cidade, alternando noites de funk, sertanejo e pagode.",tags:["funk","sertanejo","pagode"],u:"https://revistabaladas.com.br/noticias/campinas-um-guia-das-melhores-baladas-da-cidade/"},
+  {k:"balada",n:"CAOS",b:"",c:"Campinas",end:"",x:"Balada de clima industrial e inclusiva, referência da cena eletrônica em Campinas.",tags:["eletrônica"],u:"https://revistabaladas.com.br/noticias/campinas-um-guia-das-melhores-baladas-da-cidade/"},
+  {k:"balada",n:"Folks Pub Sertanejo",b:"Cambuí",c:"Campinas",end:"Rua Américo Brasiliense, 547",x:"Pub sertanejo para dançar e beber com os amigos.",tags:["sertanejo"],u:"https://campinasguia.com/lazer/baladas/"},
+  {k:"balada",n:"São Nunca",b:"Cambuí",c:"Campinas",end:"Rua Padre Almeida, 210",x:"Casa noturna no miolo da noite do Cambuí, na Padre Almeida.",tags:["balada"],u:"https://campinasguia.com/lazer/baladas/"},
+  {k:"balada",n:"Alma Campinas",b:"Cambuí",c:"Campinas",end:"Rua Sampainho, 164",x:"Mistura bar, palco, cozinha e galeria. Tem shows e festas quase todos os dias.",tags:["shows","pagode","MPB"],u:"https://revistabaladas.com.br/noticias/campinas-um-guia-das-melhores-baladas-da-cidade/"},
+  {k:"balada",n:"Alma Grey Bowl",b:"Novo Taquaral",c:"Campinas",end:"Rua Arlindo Carpino, 22",x:"Espaço com pista de skate, festas e eventos, com público mais jovem.",tags:["festa","skate"],u:"https://revistabaladas.com.br/noticias/campinas-um-guia-das-melhores-baladas-da-cidade/"},
+  {k:"balada",n:"Club 88",b:"Conceição",c:"Campinas",end:"Av. Dr. Thomaz Alves, 39",x:"Casa de festas e bailes, como o Baile da Felina.",tags:["baile"],u:"https://www.vibeindex.com.br/events/campinas-sp"},
+  {k:"balada",n:"Lola Bar",b:"Taquaral",c:"Campinas",end:"Av. Barão de Itapura, 2031",x:"Bar com festas temáticas, como o Paredão TBT.",tags:["festa","flashback"],u:"https://www.sympla.com.br/eventos/campinas-sp"},
+  // BARES
+  {k:"bar",n:"Boteco Vidottinho",b:"Cambuí",c:"Campinas",end:"Rua Dr. Emílio Ribas, 887",x:"Boteco grande com feijoada às quartas, sábados e domingos. Tem promoções semanais de chopp e gin (confirme na casa).",tags:["feijoada","happy hour","promo"],u:"https://www.vidottinho.com.br/post/melhores-bares-cambui-campinas"},
+  {k:"bar",n:"Limão Bar",b:"Cambuí",c:"Campinas",end:"Rua Américo Brasiliense, 464",x:"Bar alternativo com hambúrguer smash e drinks de gin.",tags:["alternativo","burger"],u:"https://campinas.com.br/gastronomia/2022/04/lista-reune-10-dicas-de-bares-em-campinas-que-bombam-entre-os-universitarios/"},
+  {k:"bar",n:"Embrev",b:"Cambuí / Barão Geraldo",c:"Campinas",end:"Rua Américo Brasiliense, 349 (Cambuí)",x:"Um dos bares preferidos dos universitários, com unidades no Cambuí, em Barão Geraldo e no Mansões Santo Antônio.",tags:["universitário","barato"],u:"https://campinas.com.br/gastronomia/2022/04/lista-reune-10-dicas-de-bares-em-campinas-que-bombam-entre-os-universitarios/"},
+  {k:"bar",n:"Cafezal Bar",b:"Cambuí",c:"Campinas",end:"Rua Diogo Prado, 40",x:"Clima intimista à luz de velas, com MPB e moda de viola ao vivo e comida no fogão a lenha.",tags:["música ao vivo","MPB"],u:"https://www.refugiosnointerior.com.br/blog/viajar/408/os-12-melhores-bares-de-campinas"},
+  {k:"bar",n:"Catedral do Chopp",b:"Cambuí",c:"Campinas",end:"Rua Cel. Francisco Andrade Coutinho, 299",x:"Bar tradicional do Cambuí, com chopp e drinks.",tags:["chopp","tradicional"],u:"https://www.hoteis.com/go/brasil/melhores-pubs-campinas"},
+  {k:"bar",n:"SeoRosa",b:"Cambuí",c:"Campinas",end:"Rua Dr. Emílio Ribas, 567",x:"Bar com muitas opções vegetarianas; o hambúrguer vegano é o destaque.",tags:["vegetariano"],u:"https://www.refugiosnointerior.com.br/blog/viajar/408/os-12-melhores-bares-de-campinas"},
+  {k:"bar",n:"Boteco São Bento",b:"Cambuí",c:"Campinas",end:"Rua Dr. Emílio Ribas, 619",x:"Bar sempre cheio numa das esquinas mais movimentadas do Cambuí.",tags:["paquera","cerveja"],u:"https://www.hoteis.com/go/brasil/melhores-pubs-campinas"},
+  {k:"bar",n:"City Bar",b:"Cambuí",c:"Campinas",end:"Av. Júlio de Mesquita, 450",x:"Um dos bares mais antigos da cidade, funcionando desde os anos 1950. Famoso pelo sanduíche de pernil.",tags:["tradicional","pernil"],u:"https://www.vidottinho.com.br/post/melhores-botecos-campinas"},
+  {k:"bar",n:"Giovannetti Cambuí",b:"Cambuí",c:"Campinas",end:"Rua Padre Vieira, 1277",x:"Clássico de Campinas para lanche, chopp e feijoada, às vezes com música ao vivo.",tags:["clássico","feijoada"],u:"https://wanderlog.com/list/geoCategory/7733/best-bars-and-drinks-in-campinas"},
+  {k:"bar",n:"Candreva Bar",b:"Jardim Proença",c:"Campinas",end:"",x:"Mais de 60 anos de tradição. Famoso pelo torresmo de rolo e pelas porções fartas.",tags:["torresmo","tradicional"],u:"https://www.vidottinho.com.br/post/melhores-botecos-campinas"},
+  {k:"bar",n:"Empório do Nono",b:"Barão Geraldo",c:"Campinas",end:"",x:"Referência em feijoada, com chorinho e MPB ao vivo.",tags:["feijoada","chorinho"],u:"https://www.vidottinho.com.br/post/melhores-botecos-campinas"},
+  {k:"bar",n:"Paioça do Caboclo",b:"Joaquim Egídio",c:"Campinas",end:"",x:"Bar e casa de shows no distrito de Joaquim Egídio, bom para ir no fim de semana.",tags:["shows","sertanejo"],u:"https://www.refugiosnointerior.com.br/blog/viajar/408/os-12-melhores-bares-de-campinas"},
+  // RESTAURANTES
+  {k:"restaurante",n:"Sulina Parrilla & Restaurante",b:"",c:"Campinas",end:"",x:"Parrilla muito bem avaliada, com carnes na brasa.",tags:["carnes","parrilla"],u:"https://www.tripadvisor.com/Restaurants-g303605-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Kaizen Japanese Food",b:"",c:"Campinas",end:"",x:"Japonês muito elogiado; o tartar de salmão é o destaque.",tags:["japonês"],u:"https://www.tripadvisor.com/Restaurants-g303605-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Jangada Cambuí",b:"Cambuí",c:"Campinas",end:"",x:"Japonês e frutos do mar com preço médio.",tags:["japonês","frutos do mar"],u:"https://www.tripadvisor.com/Restaurants-g303605-zfp10955-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Casa Peruana",b:"",c:"Campinas",end:"",x:"Comida peruana e frutos do mar, muito bem avaliada.",tags:["peruano"],u:"https://www.tripadvisor.com/Restaurants-g303605-zfp16547-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Thanks Burger",b:"",c:"Campinas",end:"",x:"Hamburgueria entre as mais bem avaliadas da cidade.",tags:["hambúrguer"],u:"https://www.tripadvisor.com/Restaurants-g303605-zfp16547-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Mãe Terra Culinária Natural",b:"",c:"Campinas",end:"",x:"Comida natural e mediterrânea, boa opção saudável.",tags:["saudável","vegetariano"],u:"https://www.tripadvisor.com/Restaurants-g303605-zfp16547-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Cantina Fellini",b:"",c:"Campinas",end:"",x:"Cantina italiana tradicional, com pratos bem servidos.",tags:["italiano"],u:"https://www.tripadvisor.com/Restaurants-g303605-c20075-Campinas_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Ninetto Trattoria",b:"",c:"Campinas",end:"",x:"Trattoria italiana; o gnocchi trufado é famoso.",tags:["italiano"],u:"https://restaurantguru.com/Campinas"},
+  {k:"restaurante",n:"Coco Bambu Campinas",b:"",c:"Campinas",end:"",x:"Frutos do mar com pratos grandes. Bom para ir com a família ou com um grupo grande.",tags:["frutos do mar","grupos"],u:"https://www.sabornarua.com/restaurantes/campinas"},
+  {k:"restaurante",n:"GUA.CO",b:"",c:"Campinas",end:"",x:"Mexicano fast-casual, barato e fresco.",tags:["mexicano","barato"],u:"https://www.quintoandar.com.br/guias/cidades/melhores-restaurantes-de-campinas/"},
+  // PADARIAS
+  {k:"padaria",n:"Nico Paneteria",b:"",c:"Campinas",end:"",x:"Uma das padarias mais tradicionais da cidade, fundada em 1973. Funciona 24 horas.",tags:["24h","tradicional"],u:"https://portaldarmc.com.br/2026/05/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Abelha Gulosa",b:"Flamboyant",c:"Campinas",end:"",x:"Ícone desde 1980, com tradição mineira e um café da manhã caprichado.",tags:["café da manhã","mineira"],u:"https://portaldarmc.com.br/2026/02/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Confeitaria Romana",b:"Cambuí",c:"Campinas",end:"",x:"Padaria e confeitaria aberta desde 1996, pioneira no conceito de padaria 24 horas.",tags:["24h","confeitaria"],u:"https://portaldarmc.com.br/2026/02/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Pão do Cambuí",b:"Cambuí",c:"Campinas",end:"Rua Dr. Emílio Ribas, 70",x:"Referência no Cambuí desde 1994, com grande variedade de produtos.",tags:["tradicional"],u:"https://portaldarmc.com.br/2026/02/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Il Panettiere",b:"",c:"Campinas",end:"",x:"Produz mais de cem tipos de pão por dia, incluindo integrais e de fermentação lenta.",tags:["pães especiais"],u:"https://portaldarmc.com.br/2026/02/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Adélia Boulangerie",b:"Cambuí",c:"Campinas",end:"",x:"Boulangerie no estilo francês.",tags:["francesa","croissant"],u:"https://portaldarmc.com.br/2026/05/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Croissant D'Or",b:"",c:"Campinas",end:"",x:"Pães, confeitaria e adega inspirados na França e na Suíça. Os croissants são famosos.",tags:["croissant","café da manhã"],u:"https://portaldarmc.com.br/2026/05/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Padaria Alemã",b:"Barão Geraldo",c:"Campinas",end:"Av. Dr. Romeu Tortima, 285",x:"Receitas de origem alemã.",tags:["alemã"],u:"https://campinasguia.com/restaurantes/padarias/"},
+  {k:"padaria",n:"Panetteria Di Capri",b:"Taquaral",c:"Campinas",end:"",x:"Padaria de receitas italianas com clima acolhedor.",tags:["italiana"],u:"https://prefirocampinas.com/padaria-em-campinas/"},
+  {k:"padaria",n:"Padoca do Pedro",b:"Taquaral",c:"Campinas",end:"",x:"Padaria moderna com pegada artesanal.",tags:["artesanal"],u:"https://prefirocampinas.com/padaria-em-campinas/"},
+  {k:"padaria",n:"Vila Bella",b:"",c:"Campinas",end:"",x:"Mistura empório, restaurante, café-bar, adega e padaria.",tags:["empório"],u:"https://portaldarmc.com.br/2026/02/noticias-da-regiao/padarias-em-campinas-confira-opcoes-imperdiveis/"},
+  {k:"padaria",n:"Casca Grossa Micro Padaria",b:"",c:"Campinas",end:"",x:"Micropadaria artesanal, com pão ótimo e preço justo. Às vezes tem fila.",tags:["artesanal","fermentação natural"],u:"https://wanderlog.com/list/geoCategory/5948/best-bakeries-in-campinas"},
+  // AMERICANA
+  {k:"balada",n:"My Way Bar e Dance",b:"Centro",c:"Americana",end:"Rua Ipiranga, 95",x:"Uma das casas noturnas mais tradicionais da região, com três ambientes e capacidade para cerca de 1,3 mil pessoas.",tags:["tradicional","variado"],u:"http://www.baladacerta.com.br/baladas.asp?idCasa=1156"},
+  {k:"balada",n:"Revoada Lounge Bar",b:"Vila Bertini",c:"Americana",end:"Av. Afonso Pansan, 733",x:"Lounge bar para a noite em Americana.",tags:["lounge"],u:"https://www.agitobrasil.com.br/cidade/americana/as-10-melhores-baladas-para-curtir-em-americana"},
+  {k:"balada",n:"HUP",b:"",c:"Americana",end:"Av. Ângelo Pascote, 99",x:"Estúdio e casa de shows ativa desde 2012, com o festival HUP Fest.",tags:["shows","rock"],u:"https://www.agitobrasil.com.br/cidade/americana/as-10-melhores-baladas-para-curtir-em-americana"},
+  {k:"bar",n:"The Farm Western Bar",b:"Jardim Girassol",c:"Americana",end:"Rua Hermam Müller Carioba, 251",x:"Bar com decoração country, buffet de embutidos, hambúrgueres e cervejas artesanais.",tags:["country","burger"],u:"https://www.agitobrasil.com.br/cidade/americana/as-10-melhores-baladas-para-curtir-em-americana"},
+  {k:"bar",n:"Jacks Bar",b:"",c:"Americana",end:"Av. Rafael Vitta, 695",x:"Bar com cerveja gelada e música ao vivo.",tags:["música ao vivo"],u:"https://www.agitobrasil.com.br/cidade/americana/as-10-melhores-baladas-para-curtir-em-americana"},
+  {k:"bar",n:"Vibes Coffee Shop | Bar",b:"Paraíso",c:"Americana",end:"Rua Dom Barreto, 811",x:"Café e bar com arte, música e área verde.",tags:["café","música"],u:"https://www.agitobrasil.com.br/cidade/americana/as-10-melhores-baladas-para-curtir-em-americana"},
+  {k:"bar",n:"John Gow Irish Pub",b:"",c:"Americana",end:"",x:"Pub irlandês bem avaliado na cidade.",tags:["pub"],u:"https://www.tripadvisor.com/Restaurants-g1426464-zfg11776-Americana_State_of_Sao_Paulo.html"},
+  // SUMARÉ
+  {k:"balada",n:"Chapéu Brasil",b:"Nova Veneza",c:"Sumaré",end:"Av. Antonio Pereira de Camargo Neto, 745",x:"Casa noturna de Sumaré.",tags:["balada"],u:"https://www.agitobrasil.com.br/agito/Sumar%C3%A9/as-10-melhores-baladas-para-curtir-em-Sumar%C3%A9"},
+  {k:"bar",n:"Bar Pic Nic Brasil",b:"",c:"Sumaré",end:"Av. Emílio Bosco, 1071",x:"Espaço ao ar livre com música ao vivo às sextas, sábados e domingos. Bom para ir em família.",tags:["ao ar livre","música ao vivo"],u:"https://www.agitobrasil.com.br/agito/Sumar%C3%A9/as-10-melhores-baladas-para-curtir-em-Sumar%C3%A9"},
+  {k:"bar",n:"Los Cervejeiros",b:"Jd. Maria Antônia",c:"Sumaré",end:"Rua Gervacina Alves Ferreira, 1227",x:"Choperia e petiscaria.",tags:["chopp","petiscos"],u:"https://www.agitobrasil.com.br/agito/Sumar%C3%A9/as-10-melhores-baladas-para-curtir-em-Sumar%C3%A9"},
+  // HORTOLÂNDIA
+  {k:"balada",n:"Brazuka Vibe",b:"Remanso Campineiro",c:"Hortolândia",end:"Rua Benedito Manduca de Sousa, 156",x:"Casa de shows com funk, pagode e humor; já recebeu MCs como o MC Tuto.",tags:["funk","shows"],u:"https://www.band.com.br/band-multi/campinas-e-regiao/noticias/agenda-cultura-mc-carol-japa-nk-roupa-nova-e-gabriel-braga-202603251928"},
+  {k:"bar",n:"Badaró Tap House",b:"",c:"Hortolândia",end:"",x:"Bar de chopp e rock, citado como um dos melhores da cidade.",tags:["rock","chopp"],u:"https://www.tripadvisor.com/Restaurants-g2342853-zfp8-Hortolandia_State_of_Sao_Paulo.html"},
+  // PIRACICABA
+  {k:"bar",n:"Villinha Botecaria",b:"Centro",c:"Piracicaba",end:"Rua Regente Feijó, 208",x:"O mais conhecido da região dos bares da Rua Luiz de Queiroz, com chopp cremoso e a famosa coxinha Carijó.",tags:["chopp","coxinha"],u:"https://guiachef.com.br/10-melhores-restaurantes-e-bares-em-piracicaba/"},
+  {k:"bar",n:"Barzin de Minas",b:"São Dimas",c:"Piracicaba",end:"Av. Carlos Botelho, 884",x:"Boteco de comida mineira, ótimo para happy hour.",tags:["mineiro","happy hour"],u:"https://sampi.net.br/piracicaba/noticias/2825330/cidade/2024/04/veja-os-6-melhores-barzinhos-para-sair-a-noite-em-piracicaba"},
+  {k:"bar",n:"Mr. Tap",b:"Alemães",c:"Piracicaba",end:"Rua Regente Feijó, 1314",x:"Bar de chopp aberto de terça a domingo à noite.",tags:["chopp"],u:"https://sampi.net.br/piracicaba/noticias/2825330/cidade/2024/04/veja-os-6-melhores-barzinhos-para-sair-a-noite-em-piracicaba"},
+  {k:"bar",n:"Wonderful Chopp Bar",b:"Centro",c:"Piracicaba",end:"Rua Luiz de Queiroz, 539",x:"Chopp bem tirado e ambiente animado.",tags:["chopp"],u:"https://portalpiracicabahoje.com.br/melhores-bares-piracicaba/"},
+  {k:"restaurante",n:"Pavanelli",b:"Centro",c:"Piracicaba",end:"Rua Riachuelo, 798",x:"Restaurante e empório tradicional, conhecido pelos peixes e pela culinária piracicabana.",tags:["peixe","tradicional"],u:"https://www.quintoandar.com.br/guias/cidades/o-que-fazer-em-piracicaba/"},
+  {k:"restaurante",n:"Porto da Praia",b:"Rua do Porto",c:"Piracicaba",end:"",x:"Clássico da Rua do Porto, famoso pelo peixe no tambor e pela vista para o rio.",tags:["peixe","vista"],u:"https://www.quintoandar.com.br/guias/cidades/o-que-fazer-em-piracicaba/"},
+  {k:"restaurante",n:"Capitão Gancho",b:"Rua do Porto",c:"Piracicaba",end:"",x:"Bar e restaurante descontraído, com cardápio variado.",tags:["descontraído"],u:"https://www.quintoandar.com.br/guias/cidades/o-que-fazer-em-piracicaba/"},
+  {k:"restaurante",n:"Casaretto Pasta & Vinho",b:"",c:"Piracicaba",end:"",x:"Italiano tradicional, fundado em 1990.",tags:["italiano"],u:"https://guiachef.com.br/10-melhores-restaurantes-e-bares-em-piracicaba/"},
+  {k:"restaurante",n:"Navegantes Restaurante",b:"",c:"Piracicaba",end:"",x:"À beira do Rio Piracicaba, com peixes, frutos do mar e clima familiar.",tags:["frutos do mar","família"],u:"https://www.quintoandar.com.br/guias/cidades/o-que-fazer-em-piracicaba/"},
+  // JUNDIAÍ
+  {k:"balada",n:"Mansão Sertaneja",b:"",c:"Jundiaí",end:"Av. Eng. Tasso Pinheiro, 537",x:"Balada sertaneja de Jundiaí.",tags:["sertanejo"],u:"https://www.agitobrasil.com.br/agito/Jundia%C3%AD/as-10-melhores-baladas-para-curtir-em-Jundia%C3%AD"},
+  {k:"balada",n:"Jumpark",b:"Vila Alvorada",c:"Jundiaí",end:"Alameda dos Ipês, 101",x:"Complexo com shows, festas e restaurante de churrasco.",tags:["shows","festa"],u:"https://www.vibeindex.com.br/events/jundiai-sp"},
+  {k:"bar",n:"Bar do Dito",b:"Vila Arens II",c:"Jundiaí",end:"Av. Samuel Martins",x:"Clássico da cidade, famoso pelos bolinhos de carne e de bacalhau.",tags:["boteco","bolinho"],u:"https://www.zapimoveis.com.br/blog/guia-de-cidades/bares-em-jundiai/"},
+  {k:"bar",n:"Urban Tap & Brew",b:"Chácara Urbana",c:"Jundiaí",end:"Rua Conrado Augusto Offa",x:"Várias torneiras de chopp artesanal e, muitas vezes, bandas ao vivo.",tags:["cerveja artesanal","música ao vivo"],u:"https://www.zapimoveis.com.br/blog/guia-de-cidades/bares-em-jundiai/"},
+  {k:"bar",n:"Rocket 88 Music Bar",b:"Jardim Virgínia",c:"Jundiaí",end:"Av. 9 de Julho",x:"Bar de rock com música ao vivo.",tags:["rock","música ao vivo"],u:"https://www.zapimoveis.com.br/blog/guia-de-cidades/bares-em-jundiai/"},
+  {k:"padaria",n:"Verace Empório e Panetteria",b:"",c:"Jundiaí",end:"",x:"Empório e panetteria italiana muito bem avaliada.",tags:["italiana","café"],u:"https://www.tripadvisor.com/Restaurants-g303616-zfp8-Jundiai_State_of_Sao_Paulo.html"},
+  // INDAIATUBA
+  {k:"restaurante",n:"Amadeu",b:"Jardim Santiago",c:"Indaiatuba",end:"Rua Pedro Virillo, 467",x:"Casa de alta gastronomia aberta desde 2010, com jazz ao vivo.",tags:["alta gastronomia","jazz"],u:"https://www.quintoandar.com.br/guias/cidades/melhores-restaurantes-de-indaiatuba/"},
+  {k:"restaurante",n:"Le Triskell",b:"Vila Todos os Santos",c:"Indaiatuba",end:"Av. Eng. Fábio Roberto Barnabé, 723",x:"Bistrô de cozinha francesa.",tags:["francês","bistrô"],u:"https://www.quintoandar.com.br/guias/cidades/melhores-restaurantes-de-indaiatuba/"},
+  {k:"restaurante",n:"Galeteria da Serra Gaúcha",b:"Itaici",c:"Indaiatuba",end:"Av. Cel. Antônio Estanislau do Amaral, 979",x:"Galeteria no estilo da Serra Gaúcha, aberta desde 2019.",tags:["galeto","família"],u:"https://www.quintoandar.com.br/guias/cidades/melhores-restaurantes-de-indaiatuba/"},
+  {k:"restaurante",n:"Brace di Napoli",b:"Cidade Nova I",c:"Indaiatuba",end:"Av. Presidente Kennedy, 1383",x:"Pizzaria de estilo napolitano.",tags:["pizza","napolitana"],u:"https://www.quintoandar.com.br/guias/cidades/melhores-restaurantes-de-indaiatuba/"},
+  // LIMEIRA
+  {k:"bar",n:"Seattle Music Bar",b:"",c:"Limeira",end:"",x:"Reduto do rock em Limeira, com palco para bandas locais.",tags:["rock","música ao vivo"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  {k:"bar",n:"Cervejaria Salve",b:"",c:"Limeira",end:"",x:"Cervejaria com chopp artesanal, shows e festas temáticas.",tags:["cerveja artesanal","shows"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  // NOVOS – 11 nov
+  {k:"restaurante",n:"Recanto Árabe",b:"Centro",c:"Limeira",end:"Rua Carlos Gomes, 1082",x:"Sírio-libanês aberto desde 1984, com esfihas, quibes, tabule, homus e porções para dividir.",tags:["árabe","tradicional"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"La Bolognesa",b:"Boa Vista",c:"Limeira",end:"Rua Onze de Junho, 367",x:"Ítalo-brasileiro em funcionamento desde 1973, famoso pelo filé à Ilha Malvinas e pelos almoços em família.",tags:["italiano","família"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"Beppo",b:"Jardim Girassol",c:"Americana",end:"Rua Primo Pícoli, 402",x:"Casa com mais de 20 anos, receitas clássicas e destaque para as carnes, num clima boêmio.",tags:["carnes","clássico"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"padaria",n:"Padoca da Alma",b:"",c:"Americana",end:"",x:"Padaria moderna e descontraída, com cardápio criativo; é a mais bem avaliada da cidade no TripAdvisor.",tags:["café da manhã","moderna"],u:"https://www.tripadvisor.com/Restaurants-g1426464-zfg9901-Americana_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Venda Seu Joaquim",b:"Jardim do Bosque",c:"Hortolândia",end:"Rua João Paiva, 20",x:"Ambiente rústico e caprichado, com adega, massas clássicas e pratos como polvo, lagosta e cordeiro.",tags:["italiano","adega"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"padaria",n:"Panificadora A Italiana",b:"Vila São Sebastião",c:"Valinhos",end:"Rua Campos Salles, 621",x:"Padaria aberta desde 1993, conhecida pelos pães caseiros, pelos doces e pelo pão francês.",tags:["tradicional","pão francês"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 12 nov
+  {k:"restaurante",n:"Villa Brunholi",b:"Jardim Caxambu",c:"Jundiaí",end:"Av. Humberto Cereser, 5900",x:"Cantina na Rota do Vinho com massas artesanais de receita de família, museu do vinho e festival de massas mensal.",tags:["italiano","massas","vinho"],u:"https://www.quintoandar.com.br/guias/?p=2465106"},
+  {k:"restaurante",n:"Lisboa Culinária Portuguesa",b:"Chácara Urbana",c:"Jundiaí",end:"Rua Conrado Augusto Offa, 535",x:"Cozinha portuguesa com bacalhau à Gomes de Sá como carro-chefe e noites de fado.",tags:["português","bacalhau"],u:"https://www.quintoandar.com.br/guias/?p=2465106"},
+  {k:"restaurante",n:"Cozinha do Rica",b:"Cidade Nova I",c:"Indaiatuba",end:"Rua Dr. Oswaldo Cruz, 828",x:"Cozinha brasileira contemporânea com menus-degustação que mudam conforme a estação.",tags:["contemporâneo","degustação"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Pobre Primata",b:"Cidade Nova I",c:"Indaiatuba",end:"Rua João Rosa, 104",x:"Parrilla argentina conhecida pelo bife ancho, pelo choripán e pelas empanadas.",tags:["parrilla","argentino"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Daisho Japanese Food",b:"Jardim Juliana",c:"Indaiatuba",end:"Av. Cel. Antônio Estanislau do Amaral, 320",x:"Japonês de sushis, sashimis e rolls contemporâneos, com lista de espera online.",tags:["japonês","sushi"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  // NOVOS – 14 nov
+  {k:"restaurante",n:"Brasa Forti",b:"Jardim Piratininga",c:"Limeira",end:"Av. Maria Buzolin, 400",x:"Boutique de carnes com adega: cortes nobres feitos na churrasqueira e boa carta de vinhos.",tags:["carnes","vinhos"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"Sweet Skull",b:"Jardim Glória",c:"Limeira",end:"Av. Mal. Arthur da Costa e Silva, 1100",x:"Funciona como bistrô de manhã e à noite e vira confeitaria à tarde, com sobremesas artesanais.",tags:["bistrô","doces"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"Farol Americana",b:"Jardim Tonica",c:"Americana",end:"Av. Brasil, 1240",x:"Cozinha brasileira com toque italiano; o rodízio de parmegiana é o destaque.",tags:["parmegiana","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Cantina Di Pérgola",b:"Jardim Girassol",c:"Americana",end:"Av. Campos Sales, 685",x:"Cantina italiana clássica, com massas e pizzas no forno a lenha.",tags:["italiano","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Vila do Bosque",b:"Vila Frezzarin",c:"Americana",end:"Rua México, 28",x:"Self-service de comida caseira no almoço e pizzas napolitanas à noite.",tags:["caseiro","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  // NOVOS – 15 nov
+  {k:"restaurante",n:"Spiandorello",b:"Jardim Caxambu",c:"Jundiaí",end:"Av. Humberto Cereser, 6245",x:"Cantina de comida italiana caseira na Rota do Vinho, em funcionamento desde 1958.",tags:["italiano","tradicional"],u:"https://www.quintoandar.com.br/guias/?p=2465106"},
+  {k:"restaurante",n:"430 Gradi",b:"Vila Virgínia",c:"Jundiaí",end:"Rua do Retiro, 324",x:"Pizzaria napolitana de fermentação lenta, premiada em guia internacional.",tags:["pizza","napolitana"],u:"https://www.quintoandar.com.br/guias/?p=2465106"},
+  {k:"bar",n:"Bar Jobim",b:"Centro",c:"Jundiaí",end:"Av. 9 de Julho, 1650",x:"Bar de petiscos brasileiros, com feijoada aos sábados e shows ao vivo.",tags:["feijoada","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2465106"},
+  {k:"restaurante",n:"Don Cordero",b:"Mirante Estrelas",c:"Vinhedo",end:"Rod. Edenor João Tasca, 1507",x:"Casa de carnes com cordeiro no fogo de chão e rodízio.",tags:["carnes","cordeiro"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Tasca do Douro",b:"Vila Cascais",c:"Vinhedo",end:"Rua Antônio Biagioli, 50",x:"Cozinha portuguesa com bacalhau e frutos do mar.",tags:["português","bacalhau"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Osteria Limoncello",b:"Represa 1",c:"Vinhedo",end:"Av. Ana Lombardi Gasparini, 215",x:"Italiano de massas e risotos.",tags:["italiano","massas"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  // NOVOS – 16 nov
+  {k:"padaria",n:"Notre Pain",b:"",c:"Valinhos",end:"Rua Eduardo Martini, 40",x:"Padaria artesanal de pães de fermentação natural longa, com casca rústica; também é boa pedida para o brunch.",tags:["artesanal","fermentação natural","brunch"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  {k:"padaria",n:"Padaria Backstube",b:"",c:"Valinhos",end:"Rua Paiquerê, 1642",x:"Fundada por um imigrante alemão, tem mais de 30 tipos de pão rústico, como o Bauernbrot e pães de centeio.",tags:["alemã","pães rústicos"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  {k:"restaurante",n:"Picanha House",b:"Parque São Miguel",c:"Hortolândia",end:"Av. Olívio Franceschini, 1841",x:"Casa de carnes comandada pelo chef Thiago Fahl, com salão amplo, almoço executivo e petiscos no happy hour.",tags:["carnes","executivo"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"restaurante",n:"Charbon Parrilla",b:"Residencial João Luiz",c:"Hortolândia",end:"Rua Fortaleza, 156",x:"Parrilla de família aberta em 2020, com cortes na brasa ao estilo gaúcho, defumados, hambúrgueres e happy hour durante a semana.",tags:["parrilla","defumados"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"bar",n:"O Barão Music Bar",b:"",c:"Limeira",end:"",x:"Bar de música ao vivo com programação variada, estrutura moderna e ambiente espaçoso.",tags:["música ao vivo","variado"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  {k:"balada",n:"Benjamim Rock Bar",b:"",c:"Piracicaba",end:"Rua Benjamin Constant, 2511",x:"Casa de rock com shows de bandas tributo e festas temáticas, como a Festa do Justin.",tags:["rock","festa","tributo"],u:"https://www.vibeindex.com.br/events/piracicaba-sp"},
+  // NOVOS – 17 nov
+  {k:"restaurante",n:"Avví",b:"Centro",c:"Piracicaba",end:"Rua Tiradentes, 332",x:"Cozinha autoral do chef Felipe Perón, que mistura referências italianas, argentinas e contemporâneas.",tags:["autoral","contemporâneo"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"restaurante",n:"Osteria La Farina",b:"Paulista",c:"Piracicaba",end:"Rua Joaquim André, 1141",x:"Cantina italiana clássica, conhecida pela carbonara e pelo nhoque de mandioquinha com muçarela de búfala.",tags:["italiano","cantina"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"restaurante",n:"Angatu",b:"Tupi",c:"Piracicaba",end:"Estrada Jorge Jacob Diehl, 230",x:"Comida mineira e caipira no meio da natureza, no distrito de Tupi, com espaço para as crianças.",tags:["mineiro","família"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"padaria",n:"Panificadora Keli",b:"Centro",c:"Jundiaí",end:"",x:"Mais de 40 anos de casa, com café da manhã em buffet e variedade de pães, incluindo de fermentação natural e veganos. Está no guia estadual de padarias.",tags:["café da manhã","tradicional"],u:"https://tribunadejundiai.com.br/gastronomia/5-padarias-de-jundiai-guia-turistico-sp/"},
+  {k:"padaria",n:"Padaria Nossa Senhora Aparecida",b:"Anhangabaú",c:"Jundiaí",end:"",x:"Padaria de família desde 1984, com pão francês no forno a lenha; a coxinha e o pastelzinho são os campeões de pedido.",tags:["forno a lenha","salgados"],u:"https://tribunadejundiai.com.br/gastronomia/5-padarias-de-jundiai-guia-turistico-sp/"},
+  {k:"padaria",n:"Espaço Schiavi",b:"Chácara Urbana",c:"Jundiaí",end:"",x:"Padaria e rotisseria aberta em 1983 por um imigrante italiano; aos domingos serve pratos do norte da Itália, como polenta e casoncei.",tags:["rotisseria","italiana"],u:"https://tribunadejundiai.com.br/gastronomia/5-padarias-de-jundiai-guia-turistico-sp/"},
+  // NOVOS – 18 nov
+  {k:"restaurante",n:"Mântega",b:"Jardim Santa Izabel",c:"Hortolândia",end:"Rua Antônio Fernandes Leite, 810",x:"Japonês com rodízio sequencial e carta de vinhos guardada em adega climatizada.",tags:["japonês","rodízio","vinhos"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"restaurante",n:"Satoshy Sushi Bar",b:"Remanso Campineiro",c:"Hortolândia",end:"Rua Zacarias Costa Camargo, 280",x:"Sushi bar com pedidos à la carte ou rodízio de sushis, sashimis e pratos quentes.",tags:["japonês","sushi"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"restaurante",n:"Capela Bar e Restaurante",b:"Parque Gabriel",c:"Hortolândia",end:"Av. Joaquim Martarolli, 1050",x:"Cozinha brasileira contemporânea e petiscos, com música ao vivo, no Parque Lago da Fé.",tags:["brasileiro","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"bar",n:"Cosvesi Brewpub",b:"Residencial Anauá",c:"Hortolândia",end:"Estrada Municipal Sabina Baptista Camargo, 2051",x:"Cervejaria com bar aberta em 2025, que serve as próprias cervejas e lanches artesanais.",tags:["cerveja artesanal","lanches"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"padaria",n:"Panevita Panificadora",b:"Vila Santana",c:"Valinhos",end:"Rua Goiás, 30",x:"Padaria de bairro conhecida pelos pães de hambúrguer, pelo pão de leite com coco e pelo rocambole de goiabada.",tags:["tradicional","doces"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 19 nov
+  {k:"restaurante",n:"Grand Cru",b:"Jardim Pau Preto",c:"Indaiatuba",end:"Praça Leonor de Barros Camargo, 42",x:"Enogastronomia de inspiração mediterrânea, com adega de cerca de 400 rótulos.",tags:["mediterrâneo","vinhos"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Moqueca",b:"Cidade Nova I",c:"Indaiatuba",end:"Av. Presidente Kennedy, 1155",x:"Casa especializada em moquecas e frutos do mar, com influência baiana e capixaba.",tags:["frutos do mar","moqueca"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Tinhos",b:"Centro",c:"Indaiatuba",end:"Rua Cerqueira César, 990",x:"Restaurante de família aberto em 1991, conhecido pela parmegiana e pelo pudim caseiro.",tags:["parmegiana","família"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"bar",n:"Bloco2 Bar",b:"Cidade Nova I",c:"Indaiatuba",end:"Rua Paul Harris, 51",x:"Bar cultural com shows de bandas locais, exposições e hambúrgueres artesanais.",tags:["música ao vivo","burger"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"padaria",n:"Padaria Nova Jarinu",b:"Vila Hortolândia",c:"Jundiaí",end:"",x:"Padaria de bairro famosa pelos sanduíches, principalmente os de pernil e de linguiça; está no guia estadual de padarias.",tags:["sanduíches","pernil"],u:"https://tribunadejundiai.com.br/cidades/jundiai/quatro-padarias-de-jundiai-estao-no-guia-turistico-das-melhores-do-estado/"},
+  // NOVOS – 20 nov
+  {k:"restaurante",n:"Nyã Baobá",b:"Chácara Girassol",c:"Americana",end:"Rua Fortunato Faraone, 450",x:"Cozinha brasileira num ambiente pensado para almoços e jantares sem pressa.",tags:["brasileiro","almoço longo"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Rúcula Picanha & Cia",b:"Santo Antônio",c:"Americana",end:"Av. Brasil, 1880",x:"Casa de família aberta em 1997, com foco em carnes e pratos tradicionais à la carte.",tags:["carnes","tradicional"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Jangada Limeira",b:"Parque Egisto Ragazzo",c:"Limeira",end:"Av. Ismael Ferreira dos Santos, 694",x:"Peixes e frutos do mar, com música ao vivo nos fins de semana.",tags:["frutos do mar","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"Ikigai Exclusive Sushi",b:"Jardim Aquarius",c:"Limeira",end:"Av. Maria Thereza Silveira de Barros Camargo, 636",x:"Japonês intimista de sushis e preparos contemporâneos, bom para um jantar especial.",tags:["japonês","sushi"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"bar",n:"Abridor",b:"Jardim Santo André",c:"Limeira",end:"Av. Odécio Roland, 20",x:"Bar e restaurante de petiscos, boa pedida para o happy hour.",tags:["petiscos","happy hour"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  // NOVOS – 21 nov
+  {k:"restaurante",n:"Churrascaria Grill Sul",b:"Jardim América",c:"Americana",end:"Rua José Volpato, 276",x:"Churrascaria com cortes variados e buffet farto, que inclui opções japonesas; tem espaço para as crianças.",tags:["churrasco","família"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Picanha na Pedra do Bob",b:"Vila Israel",c:"Americana",end:"Av. Nossa Senhora de Fátima, 873",x:"Rodízio de picanha em que o próprio cliente finaliza a carne na pedra quente, na mesa.",tags:["picanha","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Guaíba Churrascaria",b:"Centro",c:"Limeira",end:"Rua Santa Cruz, 1153",x:"Aberta desde 1983, tem rodízio de carnes e buffet por quilo com opções japonesas.",tags:["churrasco","tradicional"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"restaurante",n:"Rancho Mineiro",b:"Distrito Industrial Anhanguera",c:"Limeira",end:"Rod. Anhanguera (SP-330), km 137",x:"Buffet de comida mineira no fogão a lenha, parada conhecida de quem passa pela Anhanguera.",tags:["mineiro","fogão a lenha"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  {k:"bar",n:"Nosso Boteko",b:"Vila Cláudia",c:"Limeira",end:"Rua Piauí, 242",x:"Boteco com clima de bar de bairro, bom para petiscos e conversa sem pressa.",tags:["boteco","petiscos"],u:"https://www.quintoandar.com.br/guias/?p=2475682"},
+  // NOVOS – 22 nov
+  {k:"restaurante",n:"Olivetto",b:"Cambuí",c:"Campinas",end:"Av. Cel. Silva Telles, 843",x:"Cozinha internacional de alto padrão, com carta de vinhos de mais de mil rótulos.",tags:["alta gastronomia","vinhos"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  {k:"restaurante",n:"Lume",b:"Cambuí",c:"Campinas",end:"Rua dos Bandeirantes, 66",x:"Cozinha contemporânea autoral, com mesas numa varanda ao ar livre.",tags:["autoral","contemporâneo"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  {k:"restaurante",n:"La Boca",b:"Cambuí",c:"Campinas",end:"Rua Antônio Lapa, 382",x:"Parrilla argentina de carnes na brasa, com happy hour durante a semana.",tags:["parrilla","argentino"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  {k:"restaurante",n:"Milord Taverna",b:"Vila Itapura",c:"Campinas",end:"Rua Sacramento, 367",x:"Taverna com decoração medieval, carnes assadas e música ao vivo.",tags:["temático","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  {k:"bar",n:"Boteco do Pezão",b:"Jardim Santa Genebra",c:"Campinas",end:"Rua Evaristo da Veiga, 111",x:"Boteco premiado no Comida di Buteco 2024, bom para petiscos e happy hour.",tags:["boteco","petiscos"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  // NOVOS – 23 nov
+  {k:"restaurante",n:"Rei dos Pampas",b:"Parque Egisto Ragazzo",c:"Limeira",end:"",x:"Churrascaria com buffet variado e cortes nobres no rodízio.",tags:["churrasco","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2475618"},
+  {k:"restaurante",n:"Restaurante da Fazenda",b:"Parque Egisto Ragazzo",c:"Limeira",end:"",x:"Cozinha caipira no almoço e rodízio de pizzas, num clima de fazenda.",tags:["caipira","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2475618"},
+  {k:"restaurante",n:"Rioshy Sushi",b:"Centro",c:"Limeira",end:"",x:"Japonês com rodízio completo de sushis, sashimis e pratos quentes.",tags:["japonês","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2475618"},
+  {k:"restaurante",n:"Casa da Irene",b:"Jardim Rossi",c:"Limeira",end:"",x:"Self-service de comida caseira, boa opção para o almoço do dia a dia.",tags:["caseiro","self-service"],u:"https://www.quintoandar.com.br/guias/?p=2475618"},
+  {k:"padaria",n:"Padaria Predileta",b:"Jardim São Marcos",c:"Valinhos",end:"Rua Nadir Aparecida Storani Silva, 105",x:"Padaria de bairro com entrega de café da manhã, conhecida pelas fatias húngaras e pelos pães caseirões.",tags:["café da manhã","delivery"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 24 nov
+  {k:"restaurante",n:"Rã-Chu Churrascaria",b:"",c:"Paulínia",end:"",x:"Casa tradicional aberta em 1979, conhecida pela rã, pelo pintado na brasa e pelas carnes nobres, num salão amplo.",tags:["rã","peixe","carnes"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Sítio das Cabreúvas",b:"",c:"Paulínia",end:"",x:"Restaurante especializado em peixes de água doce, num espaço amplo e cercado de natureza.",tags:["peixe","natureza"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Vitorino",b:"",c:"Paulínia",end:"",x:"Buffet, pizzas, massas, carnes e peixes com toque contemporâneo, num salão moderno e bem iluminado.",tags:["pizza","massas","buffet"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Restaurante do Romeu",b:"",c:"Sumaré",end:"",x:"Casa de família aberta em 1994, famosa pela picanha na tábua, pelo torresmo e pela parmegiana; tem espaço kids.",tags:["picanha","parmegiana","família"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Restaurante Makey",b:"",c:"Sumaré",end:"",x:"Em funcionamento desde 1976, reúne restaurante, pizzaria e choperia no mesmo endereço.",tags:["tradicional","pizza","chopp"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  // NOVOS – 25 nov
+  {k:"padaria",n:"Padaria Ideal",b:"Centro",c:"Vinhedo",end:"Rua Nove de Julho, 281",x:"Padaria tradicional do Centro, conhecida pelo pão francês.",tags:["tradicional","pão francês"],u:"https://comerciosaopaulo.com.br/?p=16712"},
+  {k:"padaria",n:"Padaria Aquário",b:"Jardim Aquário",c:"Vinhedo",end:"Av. Aquário, 222",x:"Padaria completa, com empório, vinhos, confeitaria e café da tarde.",tags:["empório","café da tarde"],u:"https://comerciosaopaulo.com.br/?p=16712"},
+  {k:"padaria",n:"Padaria Sabor e Arte",b:"Capela",c:"Vinhedo",end:"Rua Juliana Von Zuben Dêgelo, 10",x:"Serve almoço executivo, pizza à noite e tem confeitaria bem avaliada.",tags:["executivo","pizza","confeitaria"],u:"https://comerciosaopaulo.com.br/?p=16712"},
+  {k:"bar",n:"Tatu Bola Bar",b:"Cambuí",c:"Campinas",end:"Rua Américo Brasiliense, 328",x:"Happy hour animado, com música ao vivo, mesas na calçada e caipirinhas servidas em potes.",tags:["happy hour","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2473094"},
+  {k:"bar",n:"Grainne's Irish Pub",b:"Cambuí",c:"Campinas",end:"Rua Padre Almeida, 170",x:"Pub de estilo irlandês com bandas ao vivo, boa variedade de chopes e asinhas.",tags:["pub","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2473094"},
+  // NOVOS – 26 nov
+  {k:"restaurante",n:"Giardino Trattoria",b:"",c:"Paulínia",end:"",x:"Trattoria no centro da cidade, com massas artesanais de inspiração mediterrânea e salão elegante.",tags:["italiano","massas"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Recoleta Bar e Restaurante",b:"",c:"Paulínia",end:"",x:"Cozinha contemporânea do almoço ao jantar, num ambiente moderno e sofisticado.",tags:["contemporâneo","bar"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"bar",n:"Bar do Pico",b:"",c:"Sumaré",end:"",x:"Bar de clima vintage e rústico, com música ao vivo de samba, MPB, rock e jazz; o jiló recheado é um dos pedidos mais famosos.",tags:["música ao vivo","petiscos"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Tuga's Bar e Restaurante",b:"",c:"Sumaré",end:"",x:"Comida portuguesa com música ao vivo às sextas e sábados, além de feijoadas e jantares temáticos.",tags:["português","música ao vivo"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Pacaembu Meat",b:"",c:"Sumaré",end:"",x:"Casa de carnes na parrilla, com açougue próprio, drinks e música ao vivo.",tags:["parrilla","carnes"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  // NOVOS – 27 nov
+  {k:"restaurante",n:"Aurora Comida da Fazenda",b:"Jardim Amanda I",c:"Hortolândia",end:"Av. Santana, 1397",x:"Comida rústica de fazenda no almoço e rodízio de pizzas à noite.",tags:["caipira","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"bar",n:"Wood Bar",b:"Remanso Campineiro",c:"Hortolândia",end:"Rua Zacarias Costa Camargo, 122",x:"Bar de petiscos e hambúrgueres artesanais, com chope para levar em growler.",tags:["burger","chopp"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"restaurante",n:"Estação Mosteiro",b:"Itaici",c:"Indaiatuba",end:"Av. Cel. Antônio Estanislau do Amaral, 1733",x:"Bufê de comida brasileira caseira servido num casarão de clima rústico.",tags:["caseiro","bufê"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Caipirão",b:"Vila Homero",c:"Indaiatuba",end:"Rua Martha Camargo Ifanger, 18",x:"Restaurante de comida brasileira com rodízio de parmegiana às quartas e sextas.",tags:["parmegiana","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"bar",n:"Boteco Santos Dumont",b:"Cidade Nova I",c:"Indaiatuba",end:"Av. Presidente Kennedy, 1022",x:"Boteco tradicional da Presidente Kennedy, com festival de peixes aos sábados.",tags:["boteco","peixe"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  // NOVOS – 28 nov
+  {k:"restaurante",n:"Nonna Angellina Pizzaria",b:"",c:"Paulínia",end:"",x:"Pizzas artesanais assadas no forno a lenha, com decoração rústica e chope.",tags:["pizza","forno a lenha"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Sushi Naoto",b:"",c:"Paulínia",end:"",x:"Japonês à la carte ou em rodízio, com sushis, sashimis e pratos quentes.",tags:["japonês","rodízio"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Jangadinha",b:"",c:"Paulínia",end:"",x:"Clima de praia, com frutos do mar, porções e pokes.",tags:["frutos do mar","poke"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Taishi Culinária Oriental",b:"Centro",c:"Sumaré",end:"",x:"Oriental com opções à la carte, por quilo e em rodízio; os peixes crus são a especialidade.",tags:["japonês","rodízio"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Toca do Peixe",b:"",c:"Sumaré",end:"",x:"Restobar de cozinha paranaense, com tilápia na telha, caranguejada e clima familiar.",tags:["peixe","frutos do mar"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  // NOVOS – 29 nov
+  {k:"bar",n:"Fuxico Bar",b:"",c:"Limeira",end:"",x:"Um dos bares preferidos da cidade, para conversar sem pressa e tomar drinks.",tags:["drinks","descontraído"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  {k:"bar",n:"Bar do Mineiro",b:"",c:"Limeira",end:"",x:"Boteco de tradição mineira, com pastel, torresmo e cachaça.",tags:["mineiro","torresmo"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  {k:"bar",n:"Nosso Quintal – Bar e Restaurante",b:"",c:"Limeira",end:"",x:"Referência em petiscos, com área ao ar livre e cerveja gelada.",tags:["petiscos","ao ar livre"],u:"https://limeiradigital.com/bar-em-limeira-10-bares-incriveis-para-curtir-a-noite/"},
+  {k:"padaria",n:"Padaria Mareli",b:"",c:"Valinhos",end:"Av. Independência, 554",x:"Padaria de passagem numa avenida movimentada, conhecida pelo café espresso e pela vitrine de doces secos.",tags:["café","doces"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 2 dez
+  {k:"padaria",n:"Padaria Nova Paulista",b:"",c:"Limeira",end:"",x:"Padaria de cozinha brasileira que aparece no topo da lista de padarias da cidade no TripAdvisor, com mais de 200 avaliações de clientes.",tags:["padaria","bem avaliada"],u:"https://www.tripadvisor.com/Restaurants-g303617-zfg9901-Limeira_State_of_Sao_Paulo.html"},
+  {k:"balada",n:"Edub",b:"",c:"Piracicaba",end:"Tv. Antonio Keller, 45",x:"Balada de sábado que vai até o amanhecer, com pista principal de house e eletrônica e uma segunda pista de pop e funk.",tags:["eletrônica","funk","pop"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"balada",n:"Yes Bitch",b:"",c:"Piracicaba",end:"Av. Rui Barbosa, 165",x:"Balada de fim de semana e vésperas de feriado que vai até de madrugada, com festas temáticas e vários DJs.",tags:["festa","DJ"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Augusta Piracicaba Lounge Bar",b:"",c:"Piracicaba",end:"Rua do Rosário, 131",x:"Lounge bar que abre às sextas e aos sábados até a madrugada, com DJ a partir das 21h.",tags:["lounge","DJ"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Casinha da Dodo",b:"",c:"Piracicaba",end:"Travessa da Saudade, 67",x:"Bar com bandas ao vivo e DJs ao longo da semana, passando por rock nacional, samba, disco, soul, hip hop e discotecagem em vinil.",tags:["música ao vivo","vinil"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  // NOVOS – 3 dez
+  {k:"balada",n:"Dandy",b:"",c:"Piracicaba",end:"Av. Saldanha Marinho, 1422",x:"Balada da noite piracicabana com DJs e pista de funk, conhecida pelas festas temáticas.",tags:["funk","DJ","festa"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Boteco Original",b:"",c:"Piracicaba",end:"Av. Carlos Botelho, 877",x:"Boteco de samba e drinks que abre de terça a domingo e vai até de madrugada.",tags:["samba","drinks"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Estaiada Beira Rio",b:"",c:"Piracicaba",end:"Av. Beira Rio, 1185",x:"Bar e restaurante à beira do rio, com cardápio de brasilidades e som de reggae e pagode.",tags:["beira-rio","pagode","reggae"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Macaco Chapa",b:"Centro",c:"Piracicaba",end:"Rua Rangel Pestana, 94",x:"Bar de samba de roda e black music, aberto de terça a sábado à noite.",tags:["samba de roda","black music"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"padaria",n:"Padaria Suiça",b:"",c:"Indaiatuba",end:"",x:"A padaria mais avaliada da cidade no TripAdvisor, com forno a lenha, pizzas, buffet de sopas e área de doces.",tags:["forno a lenha","pizza","sopas"],u:"https://www.tripadvisor.com/Restaurants-g303613-zfg9901-Indaiatuba_State_of_Sao_Paulo.html"},
+  // NOVOS – 4 dez
+  {k:"padaria",n:"La Bambina",b:"",c:"Americana",end:"",x:"Padaria de cozinha brasileira bem avaliada no TripAdvisor, lembrada pelo café da manhã quentinho e pela compra de pães.",tags:["café da manhã","pães"],u:"https://www.tripadvisor.com/Restaurants-g1426464-zfg9901-Americana_State_of_Sao_Paulo.html"},
+  {k:"padaria",n:"Maryara",b:"",c:"Americana",end:"",x:"Padaria e café tradicional da cidade, com clientela fiel de longa data.",tags:["tradicional","café"],u:"https://www.tripadvisor.com/Restaurants-g1426464-zfg9901-Americana_State_of_Sao_Paulo.html"},
+  {k:"padaria",n:"Padaria Pão D'Oro",b:"Retiro",c:"Jundiaí",end:"",x:"Funciona como complexo gastronômico: café da manhã executivo de dia, pizzas e caldos à noite.",tags:["café da manhã","pizza","caldos"],u:"https://comerciosaopaulo.com.br/?p=17011"},
+  {k:"padaria",n:"Padaria Merci",b:"Eloy Chaves",c:"Jundiaí",end:"",x:"Padaria no estilo boulangerie, com pães de fermentação natural e croissants.",tags:["boulangerie","croissant"],u:"https://comerciosaopaulo.com.br/?p=17011"},
+  // NOVOS – 5 dez
+  {k:"restaurante",n:"Casa Bela Restaurante",b:"Centro",c:"Holambra",end:"Rua Dória Vasconcelos, 81",x:"Cozinha holandesa tradicional, com eisbein com chucrute e bitterballen de entrada.",tags:["holandês","tradicional"],u:"https://www.grupodicas.com/melhores-restaurantes-de-holambra/"},
+  {k:"restaurante",n:"The Old Dutch",b:"Centro",c:"Holambra",end:"Estr. do Fundão, 200",x:"Restaurante holandês com clima de pub, conhecido pelo kroket com mostarda da casa e pelas cervejas artesanais.",tags:["holandês","pub","cerveja artesanal"],u:"https://www.grupodicas.com/melhores-restaurantes-de-holambra/"},
+  {k:"restaurante",n:"Restaurante Lago do Holandês",b:"",c:"Holambra",end:"Av. das Tulipas, 245",x:"Pratos para dividir com vista para o lago, como moranga de camarão, paella e o peixe Rei do Lago.",tags:["vista","para dividir"],u:"https://www.grupodicas.com/melhores-restaurantes-de-holambra/"},
+  {k:"restaurante",n:"Zoet en Zout",b:"Centro",c:"Holambra",end:"Rua Viela Lantanas, 90",x:"Café-restaurante que mistura receitas holandesas e brasileiras; o bolo de cenoura holandês é um dos destaques.",tags:["holandês","café","doces"],u:"https://www.grupodicas.com/melhores-restaurantes-de-holambra/"},
+  // NOVOS – 6 dez
+  {k:"restaurante",n:"Titos Bar e Restaurante",b:"",c:"Sumaré",end:"",x:"Bar e restaurante aberto desde 2007, com pratos, drinks e espaço para as crianças.",tags:["drinks","família"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Churrascaria e Pizzaria Dona Dona",b:"",c:"Sumaré",end:"",x:"Rodízio de pizzas com muitos sabores, buffet e comida japonesa num ambiente rústico, muito procurado para comemorações.",tags:["pizza","rodízio","comemorações"],u:"https://vicengenharia.com.br/bares-e-restaurantes-em-sumare/"},
+  {k:"restaurante",n:"Getulio's",b:"",c:"Paulínia",end:"",x:"Cardápio variado num espaço arborizado e aconchegante, com áreas internas e ao ar livre.",tags:["variado","ao ar livre"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  {k:"restaurante",n:"Churrascaria Novo Recanto do Sul",b:"",c:"Paulínia",end:"",x:"Rodízio de churrasco com buffet completo de saladas e massas, num salão amplo e tranquilo.",tags:["churrasco","rodízio"],u:"https://redeprovectum.com.br/melhores-restaurantes-em-paulinia/"},
+  // NOVOS – 7 dez
+  {k:"restaurante",n:"Katsuya",b:"Alemães",c:"Piracicaba",end:"Av. Independência, 2627",x:"Japonês com sushis, sashimis, temakis e pratos quentes.",tags:["japonês","sushi"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"restaurante",n:"Il Giardino",b:"Vila Monteiro",c:"Piracicaba",end:"Rua Marechal Deodoro, 2328",x:"Cozinha italiana e mediterrânea, com massas, carnes e peixes.",tags:["italiano","mediterrâneo"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"restaurante",n:"Jangada Piracicaba",b:"Monte Alegre",c:"Piracicaba",end:"Av. Comendador Pedro Morganti, 4813",x:"Casa de pescados aberta em 1964; a unidade do Shopping Piracicaba serve comida japonesa.",tags:["peixe","tradicional"],u:"https://www.quintoandar.com.br/guias/?p=2475744"},
+  {k:"padaria",n:"Padaria França",b:"Alto",c:"Piracicaba",end:"Rua Manoel Ferraz de Arruda Campos, 675",x:"Padaria de bairro com café da manhã, rotisseria e comida por quilo; o rocambole de goiaba é dos mais elogiados.",tags:["café da manhã","rotisseria"],u:"https://wanderlog.com/place/details/2918298/padaria-fran%C3%A7a-de-piracicaba"},
+  // NOVOS – 8 dez
+  {k:"restaurante",n:"Temakeria.com",b:"Parque dos Pinheiros",c:"Hortolândia",end:"Rua Pinheiros, 249",x:"Japonês com rodízio e serviço de delivery, opção prática para quem quer sushi e temaki sem sair do bairro.",tags:["japonês","rodízio","delivery"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"restaurante",n:"Pizzaria Brasil",b:"Jardim Everest",c:"Hortolândia",end:"Rua Pico da Bandeira, 241",x:"Pizzaria de bairro com sabores clássicos e especiais, que também serve esfihas.",tags:["pizza","esfiha"],u:"https://www.quintoandar.com.br/guias/?p=2468374"},
+  {k:"padaria",n:"Boulangerie de France",b:"Cambuí",c:"Campinas",end:"Rua Dr. Emílio Ribas, 219",x:"Padaria francesa artesanal, com croissants, baguetes e brunch.",tags:["francesa","croissant","brunch"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  {k:"padaria",n:"Maria Antonieta Boulangerie & Pâtisserie",b:"Cambuí",c:"Campinas",end:"Rua Coronel Quirino, 1239",x:"Boulangerie conhecida pelas sobremesas elaboradas e pelos pães artesanais.",tags:["confeitaria","artesanal"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  {k:"padaria",n:"Padaria Riviera",b:"Nova Campinas",c:"Campinas",end:"Av. Dr. Jesuíno Marcondes Machado, 164",x:"Padaria boutique com rotisseria forte, boa para levar pratos prontos para casa.",tags:["boutique","rotisseria"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  // NOVOS – 9 dez
+  {k:"restaurante",n:"Origem 75",b:"Loteamento Banespa",c:"Vinhedo",end:"Av. Aparecida Tellau Serafim, 1800",x:"Cozinha contemporânea com ingredientes orgânicos de produtores próximos, opções veganas e área ao ar livre.",tags:["contemporâneo","orgânico","vegano"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Cardeais Gastronomia",b:"Jardim Itália",c:"Vinhedo",end:"Rua dos Cardeais, 191",x:"Alta gastronomia autoral que combina técnicas brasileiras e internacionais.",tags:["alta gastronomia","autoral"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Cantina e Adega Azzolin",b:"Pinheirinho",c:"Vinhedo",end:"Rua Santa Cruz, 1362",x:"Cantina italiana com adega subterrânea, degustação de vinhos e suco de uva de produção própria.",tags:["italiano","vinhos"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Cantina Zinhani",b:"Jardim Brasil",c:"Vinhedo",end:"Av. Brasil, 647",x:"Cantina de massas frescas feitas na casa, com rodízio de massas às sextas.",tags:["italiano","massas","rodízio"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  {k:"restaurante",n:"Casa Paco Gastronomia",b:"Centro",c:"Vinhedo",end:"Rua Manoel Matheus, 460",x:"Cozinha espanhola e pizzas; a paella é o prato mais pedido.",tags:["espanhol","paella","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2472135"},
+  // NOVOS – 10 dez
+  {k:"restaurante",n:"Rancho da Costela",b:"Vale das Cigarras",c:"Santa Bárbara d'Oeste",end:"Av. José Augusto Martins, 286",x:"Restaurante de comida brasileira na zona rural, procurado para almoços em família sem pressa.",tags:["brasileiro","família"],u:"https://wanderlog.com/list/geoCategory/561235"},
+  {k:"restaurante",n:"Dona Beleza Bar e Restaurante",b:"Centro",c:"Santa Bárbara d'Oeste",end:"Rua 13 de Maio, 343",x:"Bufê de cozinha brasileira e internacional num salão decorado com tema musical, com opções vegetarianas.",tags:["bufê","vegetariano"],u:"https://wanderlog.com/list/geoCategory/561235"},
+  {k:"padaria",n:"Bella Pane Breads and Pastries",b:"Vila Alves",c:"Santa Bárbara d'Oeste",end:"Av. Monte Castelo, 648",x:"Padaria e confeitaria lembrada pelo café da manhã; às vezes tem fila, mas o atendimento é rápido.",tags:["café da manhã","confeitaria"],u:"https://wanderlog.com/list/geoCategory/561235"},
+  {k:"restaurante",n:"Green House Gourmet",b:"Itaici",c:"Indaiatuba",end:"Rod. Eng. Ermênio de Oliveira Penteado, km 56,5",x:"Cozinha francesa com ingredientes da região, comandada pelo chef Sébastien Michaut, num ambiente rústico e elegante.",tags:["francês","alta gastronomia"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Chácara de Minas",b:"Itaici",c:"Indaiatuba",end:"Av. Cel. Antônio Estanislau do Amaral, 140",x:"Bufê de comida mineira com churrasco num espaço arborizado, bom para o almoço de domingo.",tags:["mineiro","bufê","família"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  // NOVOS – 11 dez
+  {k:"balada",n:"Casa 85",b:"Jardim São Manoel",c:"Limeira",end:"Rua Benedito Soares da Vinha, 137",x:"Casa de shows e festas com noites de pagode e shows sertanejos, como o Pagode da 85.",tags:["pagode","sertanejo","shows"],u:"https://www.vibeindex.com.br/events/limeira-sp"},
+  {k:"bar",n:"Engenho da Villa",b:"",c:"Piracicaba",end:"Av. Manoel Conceição, 265",x:"Bar de música ao vivo quase a semana toda, alternando samba, sertanejo, pagode e roda de samba aos domingos.",tags:["samba","sertanejo","pagode"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"bar",n:"Manga Rosa",b:"",c:"Piracicaba",end:"Av. Carlos Botelho, 894",x:"Bar da Carlos Botelho que vai até de madrugada nos fins de semana, com promoções de drinks.",tags:["drinks","madrugada"],u:"https://sampi.net.br/piracicaba/noticias/2864078/cidade/2024/10/veja-guia-completo-de-bares-e-baladas-em-piracicaba"},
+  {k:"padaria",n:"Stalden",b:"Centro",c:"Indaiatuba",end:"",x:"Café e confeitaria do Centro, conhecido pelos bolos e pelo café; é o lugar de doces mais comentado da cidade no Wanderlog.",tags:["café","bolos","confeitaria"],u:"https://wanderlog.com/list/geoCategory/363995"},
+  // NOVOS – 12 dez
+  {k:"padaria",n:"Pão da Primavera",b:"Parque Taquaral",c:"Campinas",end:"Rua Jorge de Figueiredo Corrêa, 1411",x:"Padaria de bairro prática para um lanche rápido e pão quentinho, muito procurada pelos condomínios da região.",tags:["lanche","pão quente"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  {k:"padaria",n:"Padaria Pirapitingui",b:"Vila Industrial",c:"Campinas",end:"Rua Pirapitingui, 124",x:"Padaria tradicional da Vila Industrial, conhecida pelo pão francês e pelos salgados de balcão.",tags:["tradicional","pão francês"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  {k:"padaria",n:"Padaria Nova Campinas",b:"Nova Campinas",c:"Campinas",end:"Rua Doutor Carlos Guimarães, 203",x:"Referência em encomendas para festas, com tábuas de frios e bolos personalizados.",tags:["encomendas","bolos"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  {k:"padaria",n:"Padaria São José",b:"Centro",c:"Campinas",end:"Rua Barão de Jaguara, 1374",x:"Padaria antiga do Centro, lembrada pelo café e pelo pão na chapa.",tags:["tradicional","café"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-campinas-sp-em-2026/"},
+  // NOVOS – 13 dez
+  {k:"padaria",n:"Padaria Disneylândia",b:"Centro",c:"Paulínia",end:"Av. José Paulino, 1155",x:"Padaria e confeitaria tradicional do Centro, em funcionamento desde 1974.",tags:["tradicional","confeitaria"],u:"https://comerciosaopaulo.com.br/?p=39339"},
+  {k:"padaria",n:"Panificadora Duas Avenidas",b:"",c:"Paulínia",end:"",x:"Padaria tradicional que clientes no TripAdvisor apontam como uma das melhores da cidade; aparece entre as opções de café da manhã.",tags:["tradicional","café da manhã"],u:"https://www.tripadvisor.com.br/Restaurants-g303620-zfp2-Paulinia_State_of_Sao_Paulo.html"},
+  {k:"restaurante",n:"Pesqueiro do Marco",b:"Zona rural",c:"Paulínia",end:"Rod. Americana-Paulínia, km 1,7",x:"Pesqueiro com três lagos para pesca esportiva e restaurante, além de churrasqueiras, piscina e playground para a família.",tags:["pesqueiro","família"],u:"https://www.quintoandar.com.br/guias/?p=484820"},
+  // NOVOS – 14 dez
+  {k:"padaria",n:"Padaria e Confeitaria Caxambu",b:"Caxambu",c:"Jundiaí",end:"Av. Humberto Cereser, 2500",x:"Padaria na região da Rota do Vinho, com pães artesanais, produtos feitos com uva e um café que virou parada de ciclistas.",tags:["artesanal","uva","café"],u:"https://comerciosaopaulo.com.br/?p=17011"},
+  {k:"padaria",n:"Padaria Ponte São João",b:"Ponte São João",c:"Jundiaí",end:"Av. São João, 600",x:"Padaria de bairro conhecida pelas baguetes, pelo pão de cará e pelos doces bem recheados.",tags:["baguete","doces"],u:"https://comerciosaopaulo.com.br/?p=17011"},
+  {k:"padaria",n:"Panificadora Vila Rami",b:"Vila Rami",c:"Jundiaí",end:"Rua Bom Jesus de Pirapora, 1800",x:"Famosa pelos sanduíches, com destaque para o bauru na baguete e o pão com presunto.",tags:["sanduíches","bauru"],u:"https://comerciosaopaulo.com.br/?p=17011"},
+  {k:"padaria",n:"Padaria e Confeitaria Vitória Régia",b:"Jardim Vitória Régia",c:"Valinhos",end:"",x:"Padaria de bairro com muita variedade, lembrada pelo bauru, pelas baguetes compridas e pelos sonhos.",tags:["variedade","sonho"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  {k:"padaria",n:"Panificadora K-Filão",b:"",c:"Valinhos",end:"",x:"Há quase 40 anos na cidade, com produção própria e qualidade constante no balcão.",tags:["tradicional","produção própria"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 15 dez
+  {k:"restaurante",n:"Vila Santo Parque",b:"Chácara Areal",c:"Indaiatuba",end:"Av. Eng. Fábio Roberto Barnabé, 151",x:"Parrilla com carnes na brasa servidas num espaço amplo e ao ar livre.",tags:["parrilla","ao ar livre"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"restaurante",n:"Kostela do Japonês",b:"Distrito Industrial João Narezzi",c:"Indaiatuba",end:"Rua Antônia Martins Luiz, 180",x:"Casa especializada em costela assada, servida na chapa, com bufê à vontade.",tags:["costela","bufê"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"bar",n:"Pezão Bar",b:"Santa Paula",c:"Indaiatuba",end:"Av. Presidente Kennedy, 1569",x:"Bar descontraído na Presidente Kennedy, boa pedida para o happy hour.",tags:["happy hour","petiscos"],u:"https://www.quintoandar.com.br/guias/?p=2466267"},
+  {k:"padaria",n:"Dama Panificadora",b:"Vila Embaré",c:"Valinhos",end:"",x:"Padaria de bairro que assa pães várias vezes ao dia, para garantir fornada fresca a qualquer hora.",tags:["pão quente","bairro"],u:"https://comerciosaopaulo.com.br/10-melhores-padarias-em-valinhos-sp-em-2026/"},
+  // NOVOS – 16 dez
+  {k:"restaurante",n:"Lanchonete e Restaurante 7 Americana",b:"Chácara Letônia",c:"Americana",end:"Rod. Anhanguera, km 123,7",x:"Parada clássica da Anhanguera desde 1949, aberta 24 horas, com lanches, pratos de carne, pizzas e um anexo de gelatos.",tags:["24h","tradicional","estrada"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Restaurante Mr. Chico",b:"Jardim Bela Vista",c:"Americana",end:"Av. São Jerônimo, 120",x:"Self-service com cardápio que muda a cada dia no almoço; à noite serve pizzas e pratos executivos.",tags:["self-service","pizza"],u:"https://www.quintoandar.com.br/guias/?p=2472126"},
+  {k:"restaurante",n:"Recanto Colonial Restaurante",b:"Vila Santa Clara",c:"Itatiba",end:"",x:"Casa tradicional aberta desde 1947, conhecida pela tilápia grelhada e pelo clima familiar.",tags:["tradicional","peixe","família"],u:"https://wanderlog.com/list/geoCategory/561427"},
+  {k:"padaria",n:"Padaria Nova Galeto",b:"Jardim Galetto",c:"Itatiba",end:"",x:"Padaria bem avaliada que serve café da manhã e também almoço.",tags:["café da manhã","almoço"],u:"https://wanderlog.com/list/geoCategory/561427"},
+  {k:"padaria",n:"Dolce Famiglia",b:"Vila Bela Vista",c:"Itatiba",end:"",x:"Padaria e café de bairro, boa opção para um lanche ou café da tarde.",tags:["café","padaria"],u:"https://wanderlog.com/list/geoCategory/561427"},
+  // NOVOS – 17 dez
+  {k:"padaria",n:"Martin Holandesa",b:"Secção A",c:"Holambra",end:"Rua Dória Vasconcelos, 144",x:"Café, padaria e restaurante de receitas holandesas, conhecido pelas panquecas pannekoek.",tags:["holandesa","café","pannekoek"],u:"https://wanderlog.com/list/geoCategory/209046/"},
+  {k:"restaurante",n:"De Pizza Bakker",b:"Centro",c:"Holambra",end:"Rua Campo do Pouso, 1239",x:"Pizzaria de massa de fermentação lenta, no estilo napolitano.",tags:["pizza","napolitana"],u:"https://wanderlog.com/list/geoCategory/209046/"},
+  {k:"restaurante",n:"Rancho da Cachaça",b:"Camanducaia",c:"Holambra",end:"Estrada HBR, 266",x:"Pousada e restaurante de comida caipira feita no fogão a lenha, servida em rodízio.",tags:["caipira","fogão a lenha"],u:"https://wanderlog.com/list/geoCategory/209046/"},
+  {k:"bar",n:"Straat Bier",b:"Centro",c:"Holambra",end:"Alameda Portal, 59",x:"Cervejaria artesanal com rótulos próprios, como IPA e red ale.",tags:["cerveja artesanal","chopp"],u:"https://wanderlog.com/list/geoCategory/209046/"},
+  // NOVOS – 18 dez
+  {k:"restaurante",n:"Edwiges Pizza e Bistrô",b:"Centro",c:"Santa Bárbara d'Oeste",end:"Av. Monte Castelo, 464",x:"Pizzaria e bistrô com rodízio completo de pizzas, esfihas, massas e porções, além de drinks e chope; a rede nasceu em Americana.",tags:["pizza","rodízio"],u:"https://www.baressp.com.br/restaurantes/pizzarias/edwiges-pizza-e-bistro-santa-barbara-doeste"},
+  {k:"bar",n:"Cão Véio Santa Bárbara d'Oeste",b:"Jardim Firenze",c:"Santa Bárbara d'Oeste",end:"Av. Laerson Andia, 550",x:"Gastropub da rede do chef Henrique Fogaça, com hambúrgueres e petiscos autorais, sinuca e pinball num clima de pub britânico.",tags:["gastropub","burger"],u:"https://baressp.com.br/bares/cao-veio-santa-barbara-doeste"},
+  {k:"restaurante",n:"Empório Parada da Linguiça",b:"Lot. Helico",c:"Santa Bárbara d'Oeste",end:"Rod. Luiz de Queiroz, km 142",x:"Lanchonete de beira de estrada aberta em 2011, entre Americana e Piracicaba, conhecida pelos lanches com linguiça artesanal de tempero próprio.",tags:["lanches","linguiça","estrada"],u:"https://www.baressp.com.br/restaurantes/lanchonetes/emporio-parada-da-linguica-sbo"},
+  // NOVOS – 19 dez
+  {k:"restaurante",n:"Benedito",b:"Cambuí",c:"Campinas",end:"Rua dos Bandeirantes, 333",x:"Casa do chef Mauro Mason, com cozinha que passeia pelas tradições francesa, italiana e basca.",tags:["autoral","francês","italiano"],u:"https://wanderlog.com/list/geoCategory/64852"},
+  {k:"restaurante",n:"Theo Medeiros",b:"Cambuí",c:"Campinas",end:"Rua Dr. Sampaio Ferraz, 175",x:"Bistrô que combina receitas europeias com ingredientes locais.",tags:["bistrô","europeu"],u:"https://wanderlog.com/list/geoCategory/64852"},
+  {k:"restaurante",n:"Ají Com Mel",b:"Sousas",c:"Campinas",end:"Rua Maneco Rosa, 53",x:"Cozinha peruana em Sousas, com ceviche, empanadas e pisco sour.",tags:["peruano","ceviche"],u:"https://wanderlog.com/list/geoCategory/64852"},
+  {k:"restaurante",n:"Estação Marupiara",b:"Joaquim Egídio",c:"Campinas",end:"Rua Prof. Manuel Saturnino Amaral, 29",x:"Cozinha brasileira contemporânea servida num casarão do século XIX no distrito de Joaquim Egídio.",tags:["brasileiro","casarão"],u:"https://wanderlog.com/list/geoCategory/64852"},
+  {k:"bar",n:"Maria Bonjour Bar",b:"Barão Geraldo",c:"Campinas",end:"Rua Ana Maria de Souza, 26",x:"Bar de Barão Geraldo com música ao vivo e petiscos com toque gourmet.",tags:["música ao vivo","petiscos"],u:"https://wanderlog.com/list/geoCategory/64852"},
+  // NOVOS – 20 dez
+  {k:"bar",n:"Bar do Carioca",b:"Jardim Chapadão",c:"Campinas",end:"Rua Erasmo Braga, 1067",x:"Boteco informal de bairro, com petiscos premiados no Comida di Buteco.",tags:["boteco","petiscos"],u:"https://www.quintoandar.com.br/guias/?p=2473094"},
+  {k:"bar",n:"Dom Dama Bar",b:"Jardim Campinas",c:"Campinas",end:"Av. Barão de Itapura, 3404",x:"Bar conhecido pela costela no bafo, com música ao vivo.",tags:["costela","música ao vivo"],u:"https://www.quintoandar.com.br/guias/?p=2473094"},
+  {k:"restaurante",n:"Bad Bone Parrilla",b:"Taquaral",c:"Campinas",end:"Av. Dr. Heitor Penteado, 981",x:"Parrilla argentina com vista para a Lagoa do Taquaral e trilha sonora de rock.",tags:["parrilla","rock"],u:"https://www.quintoandar.com.br/guias/?p=2473094"},
+  {k:"restaurante",n:"Kanu",b:"Nova Campinas",c:"Campinas",end:"Av. Dr. Hermas Braga, 439",x:"Cozinha asiática contemporânea, com opção de omakase.",tags:["asiático","omakase"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  {k:"restaurante",n:"Quintal Mediterrâneo",b:"Nova Campinas",c:"Campinas",end:"Av. Dr. Hermas Braga, 402",x:"Cozinha mediterrânea, com menu flexível no almoço dos dias úteis.",tags:["mediterrâneo","almoço"],u:"https://www.quintoandar.com.br/guias/?p=2463182"},
+  // NOVOS – 21 dez
+  {k:"restaurante",n:"Cortile Siciliano",b:"Chácara Urbana",c:"Jundiaí",end:"Rua Eduardo Tomanik, 900 (Unit Mall)",x:"Cozinha mediterrânea de inspiração siciliana, com destaque para os frutos do mar.",tags:["siciliano","frutos do mar"],u:"https://wanderlog.com/list/geoCategory/377902"},
+  {k:"restaurante",n:"Ajin Izakaya",b:"Jardim Paris",c:"Jundiaí",end:"Rua do Retiro, 1210",x:"Izakaya japonês de petiscos e pratos quentes, como karaage, gyoza e lámen.",tags:["japonês","izakaya","lámen"],u:"https://wanderlog.com/list/geoCategory/377902"},
+  {k:"restaurante",n:"Uhlen Haus",b:"Centro",c:"Jundiaí",end:"Rua Mal. Deodoro da Fonseca, 702",x:"Restaurante de comida alemã no Centro, conhecido pelos pratos bem servidos.",tags:["alemão","pratos fartos"],u:"https://wanderlog.com/list/geoCategory/377902"},
+  {k:"bar",n:"Bar da Giffa",b:"Vila Rami",c:"Jundiaí",end:"Rua Cica, 1897",x:"Brewpub que serve chopes de produção própria.",tags:["cerveja artesanal","chopp"],u:"https://wanderlog.com/list/geoCategory/377902"},
+  {k:"bar",n:"Mafiosa Cervejaria",b:"Jardim Paiquerê",c:"Valinhos",end:"Rua Paiquerê, 1540",x:"Cervejaria artesanal nascida de uma brincadeira entre amigos, com rótulos inspirados em filmes de máfia, pizzas e mesas ao ar livre.",tags:["cerveja artesanal","pizza"],u:"https://baressp.com.br/bares/mafiosa-cervejaria"},
+  {k:"bar",n:"Grifo Beer",b:"Jardim Santo Antônio",c:"Valinhos",end:"Av. Joaquim Alves Corrêa, 4617",x:"Fábrica, brewpub e loja no mesmo endereço; é conhecida pelas cervejas feitas com figo, o símbolo da cidade.",tags:["cervejaria","figo","brewpub"],u:"https://www.enprimeurclub.com/restaurants/grifo-beer-cervejaria-artesanal-valinhos-valinhos-restaurant"},
+  {k:"restaurante",n:"Ristorante Laura e Francesco",b:"Jardim Paiquerê",c:"Valinhos",end:"Rua Martinho Leardine, 326",x:"Cantina de família bolonhesa aberta em 2002, com massas feitas à mão no estilo da Emília-Romanha e boa carta de vinhos.",tags:["italiano","massas","vinhos"],u:"https://www.baressp.com.br/restaurantes/italianos/ristorante-laura-francesco"},
+  {k:"padaria",n:"Padaria Silva",b:"Centro",c:"Sumaré",end:"Praça das Bandeiras, 788",x:"Padaria tradicional da cidade, fundada em 1972, com pão francês assado em forno a lenha, centenas de itens e café anexo com buffet no almoço.",tags:["tradicional","pão na lenha","café"],u:"https://tododia.com.br/clube-gourmet/cris-pisoni/padaria-silva/"},
+];
+// ==== PLACES END ====
+// ==== EVENTS START ====
+const BASE = [
+  // FUNK / RAP / TRAP
+  {d:"2026-12-31",h:"",t:"Festival Estação Trap 019",l:"Praça Marechal Floriano Peixoto",c:"Campinas",k:"funk",u:S.eventoon},
+  // SERTANEJO
+  // POP / MPB
+  {d:"2027-02-20",h:"21h",t:"Supercombo – Tour Rogério 10 anos",l:"Brasuca Multicultural",c:"Campinas",k:"rock",u:S.brasuca},
+  // ROCK
+  // SAMBA / PAGODE / BLACK
+  // PIRACICABA
+  // LIMEIRA
+  {d:"2027-02-26",h:"",t:"Rhapsody – turnê de despedida",l:"Studio Mirage Eventos",c:"Limeira",k:"rock",u:"https://www.circleofinfinityproducoes.com/"},
+  // JUNDIAÍ
+  // ITATIBA
+  // CAMPINAS – extras
+  // COMIDA
+  // CULTURA
+  // NOVOS – agenda das casas (VibeIndex)
+  {d:"2026-12-22",h:"",t:"Super Roda de Samba e Pagode 90 – Casa Caiada e Reunião de Bacana",l:"Alma Campinas · Cambuí",c:"Campinas",k:"samba",u:"https://www.vibeindex.com.br/event/campinas-sp-super-roda-de-samba-e-pagode-90-por-casa-caiada-e-reuniao-de-bacana-no-alma-campinas-22-12-dec-22-2026"},
+  {d:"2026-12-30",h:"",t:"Samba para os Orixás",l:"Alma Campinas · Cambuí",c:"Campinas",k:"samba",u:"https://www.vibeindex.com.br/event/campinas-sp-samba-para-os-orixas-no-alma-campinas-30-12-dec-30-2026"},
+  // NOVOS – 10 nov
+  {d:"2027-01-09",h:"",t:"9º Carnaroseira",l:"Casa de Cultura Fazenda Roseira · Rua Domingos Haddad, 1",c:"Campinas",k:"cult",u:"https://www.vibeindex.com.br/event/campinas-sp-9deg-carnaroseira-jan-09-2027"},
+  {d:"2026-12-31",h:"20h",t:"Réveillon no Jump",l:"Jumpark · Alameda dos Ipês, 101, Vila Alvorada",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-reveillon-no-jump-dec-31-2026"},
+  // NOVOS – 10 nov (tarde)
+  // NOVOS – 11 nov
+  {d:"2026-12-24",h:"20h30",t:"Festa de Natal 2026 – ceia e DJ",l:"Hotel Premium Campinas · Rua Novotel, 931, Jd. Nova Aparecida",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-festa-de-natal-2026-dec-24-2026"},
+  {d:"2026-12-31",h:"",t:"Réveillon 2027 – Hotel Vila Rica",l:"Hotel Vila Rica · Rua Donato Paschoal, 100, Parque Itália",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-reveillon-2027-hotel-vila-rica-campinas-sp-dec-31-2026"},
+  {d:"2026-12-31",h:"",t:"Réveillon Rooftop 2027 – ibis Jundiaí",l:"ibis Jundiaí Shopping · Av. 9 de Julho, 2921, Anhangabaú",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-reveillon-rooftop-2027-ibis-jundiai-open-bar-e-open-food-dec-31-2026"},
+  // NOVOS – 11 nov (tarde)
+  {d:"2026-12-22",h:"21h",t:"Jonathan Nemer – O Último Especial de Natal",l:"Teatro Castro Mendes · Rua Conselheiro Gomide, 62, Vila Industrial",c:"Campinas",k:"cult",u:"https://bileto.sympla.com.br/event/126980"},
+  {d:"2027-01-02",h:"",t:"Noite Havaiana – Hotel Vila Rica",l:"Hotel Vila Rica · Rua Donato Paschoal, 100, Parque Itália",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-noite-havaiana-hotel-vila-rica-campinas-sp-jan-02-2027"},
+  // NOVOS – 12 nov
+  // NOVOS – 12 nov (tarde)
+  // NOVOS – 13 nov (tarde)
+  {d:"2027-01-14",h:"",t:"Festa da Uva de Jundiaí 2027 (fins de semana até 7/2)",l:"Parque da Uva · Parque Comendador Antônio Carbonari",c:"Jundiaí",k:"comida",free:true,u:"https://www.acidadeon.com/campinas/lazer-e-cultura/festa-da-uva-ja-tem-data-marcada-veja-quando-sera-o-evento/"},
+  // NOVOS – 14 nov
+  {d:"2027-01-01",h:"",t:"Festa de Réveillon 2027 – Hotel Premium Campinas",l:"Hotel Premium Campinas · Rua Novotel, 931, Jd. Nova Aparecida",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-festa-de-reveillon-2027-jan-01-2027"},
+  {d:"2027-01-10",h:"",t:"Lust do Contrário",l:"Woodstock Music Bar · Rua Erasmo Braga, 06, Jd. Chapadão",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-lust-do-contrario-jan-10-2027"},
+  // NOVOS – 14 nov (tarde)
+  {d:"2027-01-01",h:"",t:"Noite do Cassino – Hotel Vila Rica",l:"Hotel Vila Rica · Rua Donato Paschoal, 100, Parque Itália",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-noite-do-cassino-jan-01-2027"},
+  // NOVOS – 15 nov
+  // NOVOS – 15 nov (tarde)
+  {d:"2026-12-23",h:"",t:"Estraga Ceia – festa pré-Natal",l:"Alma Campinas · Rua Sampainho, 164, Cambuí",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-estraga-ceia-no-alma-campinas-23-12-dec-23-2026"},
+  // NOVOS – 16 nov
+  // NOVOS – 16 nov (tarde)
+  // NOVOS – 17 nov
+  // NOVOS – 17 nov (tarde)
+  {d:"2026-12-23",h:"19h",t:"Mateus Calio e convidados – encerramento do Natal Iluminado",l:"Praça Umbelina Bueno",c:"Jaguariúna",k:"pop",u:"https://horacampinas.com.br/jaguariuna-abre-programacao-do-natal-iluminado-com-chegada-do-papai-noel-de-maria-fumaca/"},
+  // NOVOS – 18 nov
+  {d:"2027-01-01",h:"",t:"Inovasamba + Casa Caiada",l:"Alma Campinas · Rua Sampainho, 164, Cambuí",c:"Campinas",k:"samba",u:"https://www.vibeindex.com.br/event/campinas-sp-inovasamba-casa-caiada-no-alma-campinas-01-01-jan-01-2027"},
+  // NOVOS – 18 nov (tarde)
+  // NOVOS – 19 nov
+  // NOVOS – 19 nov (tarde)
+  // NOVOS – 20 nov
+  {d:"2027-01-23",h:"",t:"Liga Joe Flashback",l:"Clube Uirapuru · Av. Manoel Teixeira Cabral, 777, Casa Branca",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-liga-joe-flashback-jan-23-2027"},
+  // NOVOS – 20 nov (tarde)
+  {d:"2027-01-17",h:"",t:"Inocentes – Festa Odeio Domingos #3",l:"Hangar 111 Music Bar · Rua Dr. José Roberto Basile Bonito, 111, Centro",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-inocentes-em-jundiai-festa-odeio-domingos-3-jan-17-2027"},
+  // NOVOS – 21 nov
+  {d:"2026-12-28",h:"",t:"Forró de Segunda no Alma Campinas",l:"Alma Campinas · Rua Sampainho, 164, Cambuí",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-forro-de-segunda-no-alma-campinas-28-12-dec-28-2026"},
+  {d:"2027-01-01",h:"",t:"Réveillon 2027 Open Bar – Noturna Club",l:"Noturna Club · Av. Barão de Monte Alegre, 130, Bonfim",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-noturna-club-campinas-reveillon-2027-open-bar-jan-01-2027"},
+  {d:"2027-01-01",h:"",t:"The Moon – Réveillon 2027",l:"Estação 019 · Av. Independência, 1630, Bairro Alto",c:"Piracicaba",k:"festa",u:"https://www.vibeindex.com.br/event/piracicaba-sp-the-moon-reveillon-2027-jan-01-2027"},
+  // NOVOS – 21 nov (tarde)
+  // NOVOS – 22 nov
+  {d:"2026-12-31",h:"",t:"Réveillon Royal Palm com show do Jota Quest",l:"Royal Palm Hall · Royal Palm Plaza",c:"Campinas",k:"pop",p:"ceia a partir de R$ 1.540 (adulto)",u:"https://diariodoturismo.com.br/jota-quest-e-sambo-embalam-natal-e-reveillon-em-hotel-de-campinas/"},
+  // NOVOS – 22 nov (tarde)
+  // NOVOS – 23 nov
+  {d:"2027-01-23",h:"",t:"BackSpin Remember – 2ª edição",l:"IFF Eventos · Av. José de Sousa Campos, 425, Cambuí",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-backspin-remember-2-edicao-jan-23-2027"},
+  // NOVOS – 23 nov (tarde)
+  // NOVOS – 24 nov
+  // RODEIOS 2027
+  {d:"2027-06-04",h:"",t:"Festa do Peão de Americana 2027 (4 a 13 jun)",l:"Parque de Eventos do Clube dos Cavaleiros de Americana (CCA)",c:"Americana",k:"rodeio",u:"https://tododia.com.br/cultura/jorge-mateus-abre-lista-de-atracoes-da-festa-do-peao-de-americana-2027/"},
+  {d:"2027-06-12",h:"",t:"Jorge & Mateus – Festa do Peão de Americana",l:"Parque de Eventos do Clube dos Cavaleiros de Americana (CCA)",c:"Americana",k:"rodeio",u:"https://agitomax.com.br/rodeios/jorge-mateus-confirmados-festa-peao-americana-2027/"},
+  {d:"2027-04-09",h:"",t:"Festa do Peão de Paulínia 2027 (9 a 17 abr)",l:"Parque Brasil 500",c:"Paulínia",k:"rodeio",u:"https://festadopeaodepaulinia.com.br/"},
+  {d:"2027-09-17",h:"",t:"Jaguariúna Rodeo Festival 2027 (17, 18, 24 e 25 set)",l:"Red Eventos · Av. Antártica, 1530, Santa Úrsula",c:"Jaguariúna",k:"rodeio",u:"https://www.agitossp.com.br/jaguariuna-rodeo-festival-anuncia-datas-de-2027-com-o-tema-made-in-jagua/"},
+  // NOVOS – 25 nov
+  {d:"2027-01-15",h:"",t:"76ª Festa do Figo e 31ª Expogoiaba (15 a 31/1)",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"comida",u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-15",h:"",t:"Toque Dez – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"samba",free:true,u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-16",h:"",t:"Guilherme & Santiago e Elis Justi – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",free:true,u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-17",h:"",t:"Sorriso Maroto – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"samba",u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-22",h:"",t:"Jorge & Mateus e Luiz Miguel & Daniel – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-23",h:"",t:"Rey Vaqueiro e Heitor Santos – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  {d:"2027-01-24",h:"",t:"Fiduma & Jeca – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",free:true,u:"https://soumaispop.com.br/2026/11/24/76a-festa-do-figo-e-31a-expogoiaba-confirma-jorge-mateus-entre-as-grandes-atracoes-de-2027/"},
+  // NOVOS – 25 nov (tarde)
+  {d:"2026-12-31",h:"",t:"Wolf Réveillon 2027 – Paranoia, Beka Milani, Loboju, Marcely e Rique Moraes",l:"Club 88 · Av. Dr. Thomaz Alves, 39, Conceição",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-31-12-sabado-wolf-reveillon-2027-com-paranoia-beka-milani-loboju-marcely-e-rique-moraes-jan-01-2027"},
+  {d:"2027-01-24",h:"",t:"Pré-Carnabraza",l:"Braza Music Bar · Av. 9 de Julho, 1677, Centro",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-pre-carnabraza-jan-24-2027"},
+  // NOVOS – 26 nov
+  // NOVOS – 26 nov (tarde)
+  // NOVOS – 27 nov
+  {d:"2026-12-26",h:"",t:"Nookie x Punked – Nightmare Revisited (nu metal e pop punk)",l:"Noturna Club · Av. Barão de Monte Alegre, 130, Bonfim",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-nookie-x-punked-nightmare-revisited-nu-metal-e-pop-punk-dec-26-2026"},
+  // NOVOS – 27 nov (tarde)
+  // NOVOS – 28 nov
+  // NOVOS – 28 nov (tarde)
+  {d:"2027-01-23",h:"",t:"Ensaios da Anitta 2027",l:"Red Eventos · área externa",c:"Jaguariúna",k:"pop",u:"https://www.acidadeon.com/campinas/lazer-e-cultura/anitta-em-campinas-ensaios-tera-temporada-no-carnaval-2027-na-regiao"},
+  // NOVOS – 29 nov
+  {d:"2027-01-10",h:"",t:"Ozzmozzy – cover de Ozzy Osbourne",l:"Hangar 111 Music Bar · Rua Dr. José Roberto Basile Bonito, 111, Centro",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-ozzmozzy-ozzy-cover-no-hangar-111-jundiai-jan-10-2027"},
+  // NOVOS – 1 dez (tarde)
+  {d:"2027-01-09",h:"",t:"Criaturas da Noite – Especial Família Addams",l:"Noturna Club · Av. Barão de Monte Alegre, 130, Bonfim",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-criaturas-da-noite-especial-familia-addams-09-01-jan-10-2027"},
+  // NOVOS – 2 dez
+  // NOVOS – 2 dez (tarde)
+  // NOVOS – 3 dez
+  {d:"2026-12-24",h:"",t:"Ceia de Natal com show do Sambô – Royal Palm",l:"Royal Palm Hall · Av. Monsenhor Luís Fernandes de Abreu, 311, Jd. do Lago Continuação",c:"Campinas",k:"samba",p:"ceia a partir de R$ 780 (adulto)",u:"https://campinas.com.br/agenda/grupo-royal-palm-hotels-resorts-traz-sambo-e-jota-quest-para-celebrar-natal-e-reveillon-em-campinas/"},
+  {d:"2026-12-26",h:"",t:"Pagode do PB – Esquenta 2027",l:"Estaiada Beira Rio · Av. Beira Rio, 1185",c:"Piracicaba",k:"samba",u:"https://www.vibeindex.com.br/event/piracicaba-sp-pagode-do-pb-esquenta-2027-dec-26-2026"},
+  // NOVOS – 3 dez (tarde)
+  // NOVOS – 4 dez
+  {d:"2026-12-25",h:"",t:"Natal na 85",l:"Casa 85 · Rua Benedito Soares da Vinha, 137, Jd. São Manoel",c:"Limeira",k:"samba",u:"https://www.vibeindex.com.br/event/limeira-sp-natal-na-85-dec-25-2026"},
+  {d:"2027-01-23",h:"",t:"Quintal do Portuga",l:"Quintal do Portuga · Rua Minas Gerais, 182, Vila Esteves",c:"Limeira",k:"festa",u:"https://www.vibeindex.com.br/event/limeira-sp-quintal-do-portuga-jan-23-2027"},
+  {d:"2026-12-27",h:"",t:"Pré Virada 2027 no The Hops",l:"The Hops Tap House · Av. Presidente Vargas, 1080, Cidade Nova I",c:"Indaiatuba",k:"festa",u:"https://www.vibeindex.com.br/event/indaiatuba-sp-pre-virada-2027-no-the-hops-dec-27-2026"},
+  // NOVOS – 4 dez (tarde)
+  // NOVOS – 5 dez
+  {d:"2027-01-17",h:"",t:"Mega Flash Back – primeira do ano",l:"Grêmio C.P. de Jundiaí · Rua Rangel Pestana, 334, Centro",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-mega-flash-back-primeira-do-ano-jan-17-2027"},
+  {d:"2027-01-29",h:"",t:"Mariana Fagundes – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",free:true,u:"https://www.acidadeon.com/campinas/lazer-e-cultura/ingressos-para-a-festa-do-figo-e-expogoiaba-ja-estao-a-venda/"},
+  {d:"2027-01-30",h:"",t:"Natanzinho Lima e Vini Drumond – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"sert",u:"https://www.acidadeon.com/campinas/lazer-e-cultura/ingressos-para-a-festa-do-figo-e-expogoiaba-ja-estao-a-venda/"},
+  {d:"2027-01-31",h:"",t:"CPM 22 – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"rock",free:true,u:"https://www.acidadeon.com/campinas/lazer-e-cultura/ingressos-para-a-festa-do-figo-e-expogoiaba-ja-estao-a-venda/"},
+  // NOVOS – 5 dez (tarde)
+  {d:"2026-12-22",h:"",t:"Samba pra Geral – Especial Alcione e Beth Carvalho",l:"Alma Campinas · Rua Sampainho, 164, Cambuí",c:"Campinas",k:"samba",u:"https://www.vibeindex.com.br/event/campinas-sp-samba-pra-geral-apresenta-especial-alcione-e-beth-carvalho-no-alma-campinas-22-12-dec-22-2026"},
+  {d:"2026-12-26",h:"",t:"Wolf Especial Retrospecdiva 2026 – Vini Santiago, Meyer e Otávio Anny",l:"Club 88 · Av. Dr. Thomaz Alves, 39, Conceição",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-26-12-sabado-wolf-especial-retrospecdiva-2026-com-vini-santiago-meyer-e-otavio-anny-dec-27-2026"},
+  {d:"2027-01-01",h:"",t:"Grainne's Happy New Year 2027",l:"Grainne's Pub · Rua Padre Almeida, 170, Cambuí",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-grainnes-happy-new-year-2027-jan-01-2027"},
+  {d:"2027-01-30",h:"",t:"Alma Folia 2027",l:"Alma Campinas · Rua Sampainho, 164, Cambuí",c:"Campinas",k:"samba",u:"https://www.vibeindex.com.br/event/campinas-sp-abada-do-alma-folia-2027-jan-30-2027"},
+  {d:"2026-12-22",h:"20h30",t:"Show de neve – Natal Iluminado de Itatiba",l:"Praça da Bandeira",c:"Itatiba",k:"cult",free:true,u:"https://jr.jor.br/2026/11/26/natal-iluminado-2026-tera-papai-noel-no-parque-espetaculos-de-neve-e-musica/"},
+  // NOVOS – 6 dez
+  // NOVOS – 6 dez (tarde)
+  // NOVOS – 7 dez
+  // NOVOS – 7 dez (tarde)
+  {d:"2026-12-27",h:"",t:"The Body Party – Devil's House",l:"Esquina 225 · Rua Siqueira de Moraes, 225",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-the-body-party-devil-s-house-jundiai-sp-dec-27-2026"},
+  // NOVOS – 8 dez
+  {d:"2027-02-06",h:"",t:"Folia Verde e Roxa",l:"Parque da Uva · Parque Comendador Antônio Carbonari, Av. Jundiaí, s/n",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-folia-verde-e-roxa-feb-06-2027"},
+  // NOVOS – 8 dez (tarde)
+  // NOVOS – 9 dez
+  {d:"2026-12-30",h:"",t:"Festa do Branco – encerramento do Dinossauro's Rock Bar",l:"Dinossauro's Rock Bar · Av. 9 de Julho, 2364, Anhangabaú",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-festa-do-branco-encerramento-do-dinossauro-s-rock-bar-dec-30-2026"},
+  {d:"2027-01-24",h:"",t:"Tributo Katseye",l:"Benjamim Rock Bar · Rua Benjamin Constant, 2511",c:"Piracicaba",k:"festa",u:"https://www.vibeindex.com.br/event/piracicaba-sp-tributo-katseye-piracicaba-sp-jan-24-2027"},
+  {d:"2026-12-26",h:"",t:"Jeito Moleque em Jundiaí",l:"Local a confirmar",c:"Jundiaí",k:"samba",u:"https://billboard.com.br/jeito-moleque-agenda-shows-dezembro-2026/"},
+  // NOVOS – 9 dez (tarde)
+  // NOVOS – 10 dez
+  // NOVOS – 10 dez (tarde)
+  {d:"2027-01-21",h:"",t:"EP Games 2027 – festival de games, esports e card games (21 a 24/1)",l:"Shopping Iguatemi Campinas",c:"Campinas",k:"cult",u:"https://www.gamerscore.com.br/ep-games-2027-campinas-vira-palco-de-grande-festival-gamer-no-interior-de-sp-em-janeiro/"},
+  // NOVOS – 11 dez
+  {d:"2026-12-30",h:"",t:"Festa do Branco – Disk Indaiá Paradise 2026",l:"Av. Eng. Fábio Roberto Barnabé, 5048 · Jd. Morada do Sol",c:"Indaiatuba",k:"festa",u:"https://www.vibeindex.com.br/event/indaiatuba-sp-festa-do-branco-disk-indaia-paradise-2026-dec-30-2026"},
+  {d:"2027-01-23",h:"",t:"Ficareta 2027 (atrações a anunciar)",l:"Espaço Rodeio",c:"Limeira",k:"festa",u:"https://agitomax.com.br/festivais/ficareta-2027-data-local-limeira-espaco-rodeio/"},
+  {d:"2027-02-13",h:"",t:"Monster Night – pop anos 2000, emo e metal",l:"Esquina 225 · Rua Siqueira de Moraes, 225",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-monster-night-pop-anos-2000-emo-e-metal-jundiai-sp-feb-13-2027"},
+  {d:"2027-02-26",h:"",t:"63ª Festa da Uva e 15ª Festa do Vinho de Vinhedo (fins de semana até 14/3)",l:"Parque Municipal Jayme Ferragut",c:"Vinhedo",k:"comida",u:"https://www.acidadeon.com/campinas/lazer-e-cultura/festa-da-uva-e-do-vinho-de-vinhedo-ja-tem-data-marcada-veja-quando-sera-o-evento/"},
+  // NOVOS – 11 dez (tarde)
+  // NOVOS – 12 dez
+  {d:"2026-12-22",h:"18h",t:"Karoline Antunes – Vila do Papai Noel",l:"Praça Guilherme de Almeida · em frente ao Largo do Rosário, Centro",c:"Campinas",k:"pop",free:true,u:"https://www.acidadeon.com/campinas/lazer-e-cultura/shows-da-vila-do-papai-noel-comecam-hoje-veja-lista/"},
+  {d:"2026-12-23",h:"18h",t:"Igor Faria – Vila do Papai Noel",l:"Praça Guilherme de Almeida · em frente ao Largo do Rosário, Centro",c:"Campinas",k:"pop",free:true,u:"https://www.acidadeon.com/campinas/lazer-e-cultura/shows-da-vila-do-papai-noel-comecam-hoje-veja-lista/"},
+  // NOVOS – 12 dez (tarde)
+  {d:"2027-01-11",h:"7h30",t:"Super Férias Campinas 2027 – colônia de férias (11 a 15 e 18 a 22/1)",l:"Guarani F.C. · Av. Imperatriz Dona Teresa Cristina, 11, Jd. Guarani",c:"Campinas",k:"cult",u:"https://campinas.com.br/agenda/super-ferias-campinas-2027-programacao-para-criancas-em-janeiro-no-guarani-e-alternativa-para-as-familias/"},
+  {d:"2026-12-31",h:"20h",t:"Réveillon 2027 na Fazenda Santa Margarida",l:"Fazenda Santa Margarida · Rua Rubens Gomes Balsas, 311, Joaquim Egídio",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"21h",t:"Mais que um Réveillon 2027 – Grand House Campinas",l:"Grand House · Rua Srg. Bombeiro Assiz Degrossoli Filho, 900, Fazenda Santa Cândida",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"22h",t:"Réveillon 2027 – Estação Campinas Beach Sports",l:"Estação Campinas · Rua Maria Anna Cremasca Levantesi, 764, Jd. Morumbi",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"19h30",t:"Réveillon Zin 2027 – banda ao vivo e open food",l:"Zin'Bar · Rua Dr. Oswaldo Cruz, 586, Jd. N. Sra. Auxiliadora",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"",t:"White Fest – Réveillon 2027 no Folks Pub Sertanejo",l:"Folks Pub Sertanejo · Rua Américo Brasiliense, 547, Cambuí",c:"Campinas",k:"sert",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"22h",t:"Réveillon no Livre 2027 – Nana Viana e DJs",l:"Livre Club Bar · Av. Francisco Glicério, 2165, Vila Itapura",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"19h",t:"Réveillon Laroc 2027 com Artbat",l:"Laroc Club · Rod. Dom Pedro I, km 118",c:"Valinhos",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"21h",t:"Réveillon no Castelo – Vale do Luar (6ª edição)",l:"Castelo dos Vinhais · Rua Arnaldo Roque Brisque, 301, Altos do Morumbi",c:"Vinhedo",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  {d:"2026-12-31",h:"22h",t:"Réveillon 2027 no Wet'n Wild",l:"Wet'n Wild · Rodovia dos Bandeirantes, s/n",c:"Itupeva",k:"festa",u:"https://campinas.com.br/agenda/reveillon-2027-em-campinas-e-regiao-roteiro-de-festas-baladas-e-bares-para-a-virada/"},
+  // NOVOS – 13 dez
+  {d:"2026-12-25",h:"",t:"Natal Namata",l:"Namatabar & Sollo Augusto Eventos · Servidão 1, 300, Parque das Nações",c:"Limeira",k:"festa",u:"https://www.vibeindex.com.br/event/limeira-sp-natal-namata-dec-25-2026"},
+  {d:"2027-01-30",h:"",t:"Mesa 45 – Carnaval Nota 10",l:"Salão Social Nosso Clube · Rua Major Antônio Augusto Botelho, s/n, Vila Paraíso",c:"Limeira",k:"samba",u:"https://www.vibeindex.com.br/event/limeira-sp-mesa-45-carnaval-nota-10-jan-30-2027"},
+  // NOVOS – 14 dez
+  // NOVOS – 14 dez (tarde)
+  {d:"2026-12-27",h:"",t:"Grinchmas 00's – Festa 2000 na Noturna Club",l:"Noturna Club · Av. Barão de Monte Alegre, 130, Bonfim",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-grinchmas-00-s-festa-2000-na-noturna-club-dec-27-2026"},
+  {d:"2027-01-17",h:"",t:"K-Lights Party – White Lights",l:"Noturna Club · Av. Barão de Monte Alegre, 130, Bonfim",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-k-lights-party-white-lights-jan-17-2027"},
+  // NOVOS – 15 dez
+  {d:"2027-01-10",h:"19h",t:"Guinga & Debora Dienstmann",l:"Teatro Maria Monteiro · Rua Dom Gilberto Pereira Lopes, 412, Padre Anchieta",c:"Campinas",k:"pop",p:"R$ 120 (inteira) / R$ 60 (meia)",u:"https://www.sympla.com.br/evento/guinga-debora-dienstmann/3677573"},
+  {d:"2027-01-23",h:"19h",t:"Candlelight: Vivaldi, As Quatro Estações",l:"Auditório da FCM Unicamp · R. Albert Sabin, s/n, Cidade Universitária",c:"Campinas",k:"cult",p:"a partir de R$ 58,80 (meia)",u:"https://feverup.com/m/531708"},
+  {d:"2027-01-23",h:"",t:"Candlelight: Tributo a Taylor Swift",l:"Auditório da FCM Unicamp · R. Albert Sabin, s/n, Cidade Universitária",c:"Campinas",k:"pop",p:"a partir de R$ 65",u:"https://feverup.com/m/673235"},
+  {d:"2027-01-30",h:"",t:"Candlelight: Os Clássicos do Rock",l:"Auditório da FCM Unicamp · R. Albert Sabin, s/n, Cidade Universitária",c:"Campinas",k:"rock",p:"a partir de R$ 65",u:"https://feverup.com/m/531711"},
+  {d:"2027-01-30",h:"",t:"Candlelight: O Senhor dos Anéis",l:"Auditório da FCM Unicamp · R. Albert Sabin, s/n, Cidade Universitária",c:"Campinas",k:"cult",p:"a partir de R$ 81,50",u:"https://feverup.com/m/614228"},
+  {d:"2027-01-30",h:"",t:"The Jazz Room: Tributo a Frank Sinatra e Louis Armstrong (temporada até 13/3)",l:"Hillarius Comedy Bar · Av. Mário Garnero, 967, Sousas",c:"Campinas",k:"pop",p:"a partir de R$ 60",u:"https://feverup.com/m/840865"},
+  // NOVOS – 15 dez (tarde)
+  {d:"2027-01-28",h:"",t:"Julliany Souza – Festa do Figo",l:"Parque da Festa do Figo · Rua Dom João VI, 82, Jd. Planalto",c:"Valinhos",k:"pop",free:true,u:"https://prensamercosur.org/2026/11/25/festa-do-figo-de-valinhos-2027-veja-atracoes-datas-e-ingressos/"},
+  // NOVOS – 16 dez
+  {d:"2026-12-23",h:"",t:"Especial O Rappa por A Tropa + DJ Brutt",l:"Alma Grey Bowl · Rua Arlindo Carpino, 22, Novo Taquaral",c:"Campinas",k:"rock",u:"https://www.vibeindex.com.br/event/campinas-sp-especial-o-rappa-por-a-tropa-dj-brutt-no-alma-grey-bowl-23-12-dec-23-2026"},
+  {d:"2026-12-29",h:"",t:"Infinite – Summer Pulse",l:"Café Tequila · Rua Prof. João Batista Curado, 80, Vila Virgínia",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-infinite-summer-pulse-dec-29-2026"},
+  {d:"2026-12-30",h:"",t:"Golden Sunset Party",l:"Bar do Nicola · Rua Dona Maria Umbelina Couto, 644, Taquaral",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-golden-sunset-party-dec-30-2026"},
+  // NOVOS – 16 dez (tarde)
+  {d:"2027-01-08",h:"",t:"Campanha de Popularização das Artes da Cena – 39 espetáculos (8 a 31/1)",l:"Centro de Convivência Cultural e Teatro Municipal Castro Mendes",c:"Campinas",k:"cult",u:"https://portalhortolandia.com.br/noticias/campinas/campanha-tera-39-espetaculos-em-campinas-em-janeiro-de-2027-249777/"},
+  {d:"2027-01-17",h:"",t:"O Auto da Compadecida – Campanha de Popularização",l:"Teatro Municipal Castro Mendes · Vila Industrial",c:"Campinas",k:"cult",u:"https://portalhortolandia.com.br/noticias/campinas/campanha-tera-39-espetaculos-em-campinas-em-janeiro-de-2027-249777/"},
+  {d:"2027-01-24",h:"",t:"Grease, Nos Tempos da Brilhantina – Campanha de Popularização",l:"Centro de Convivência Cultural · Cambuí",c:"Campinas",k:"cult",u:"https://portalhortolandia.com.br/noticias/campinas/campanha-tera-39-espetaculos-em-campinas-em-janeiro-de-2027-249777/"},
+  {d:"2027-02-20",h:"",t:"Brutality Fest 6",l:"Hangar 111 Music Bar · Rua Dr. José Roberto Basile Bonito, 111, Centro",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-brutality-fest-6-feb-20-2027"},
+  // NOVOS – 17 dez
+  // NOVOS – 17 dez (tarde)
+  {d:"2026-12-30",h:"",t:"Especial MTV Anos 2000 – DJ Fat, Megazord, DJ Justera e DJ Urso",l:"Alma Grey Bowl · Rua Arlindo Carpino, 22, Novo Taquaral",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-especial-mtv-anos-2000-apresenta-dj-fat-megazord-dj-justera-dj-urso-no-alma-grey-bowl-30-12-dec-30-2026"},
+  {d:"2027-01-02",h:"",t:"Especial Charlie Brown Jr. por Long Beach 64",l:"Alma Grey Bowl · Rua Arlindo Carpino, 22, Novo Taquaral",c:"Campinas",k:"rock",u:"https://www.vibeindex.com.br/event/campinas-sp-especial-charlie-brown-jr-por-long-beach-64-no-alma-grey-bowl-02-01-jan-03-2027"},
+  // NOVOS – 18 dez
+  // NOVOS – 18 dez (tarde)
+  {d:"2026-12-30",h:"21h",t:"Charlotte de Witte no Laroc Club",l:"Laroc Club · Rod. Dom Pedro I, km 118, Lopes",c:"Valinhos",k:"festa",p:"a partir de R$ 240",u:"https://campinas.com.br/agenda/numero-1-do-mundo-dj-charlotte-de-witte-se-apresenta-no-laroc-club-em-valinhos/"},
+  // NOVOS – 19 dez
+  {d:"2026-12-21",h:"19h30",t:"Presépio Vivo da Cia. Um do Outro (21 a 23/12, às 19h30 e 20h30)",l:"Jardins do Solar do Barão · Rua Barão de Jundiaí, 762, Centro",c:"Jundiaí",k:"cult",free:true,u:"https://jundiai.sp.gov.br/noticias/2026/12/13/presepio-vivo-da-cia-um-do-outro-retorna-aos-jardins-do-solar-do-barao-em-peca-interativa-de-natal/"},
+  {d:"2027-01-08",h:"19h30",t:"Uma Noite no Museu – 7ª edição (astronomia, planetário e jantar)",l:"Parque Pico das Cabras · Estrada do Capricórnio, s/n",c:"Campinas",k:"cult",u:"https://www.sympla.com.br/evento/uma-noite-no-museu-7a-edicao/3663367"},
+  // NOVOS – 19 dez (tarde)
+  {d:"2027-01-30",h:"",t:"Roda de Groove: Pré-Carnaval 2027",l:"Espaço Cristal · Rua São José, 799, Centro",c:"Piracicaba",k:"pop",u:"https://www.vibeindex.com.br/event/piracicaba-sp-roda-de-groove-pre-carnaval-2027-jan-30-2027"},
+  // NOVOS – 20 dez
+  {d:"2026-12-22",h:"19h",t:"Starlight – Concerto de Natal",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, Vila Brandina",c:"Campinas",k:"cult",p:"R$ 48 a R$ 180",u:"https://campinas.com.br/agenda/teatro-oficina-do-estudante-encerra-a-temporada-2026-com-musical-natalino-e-classicos-infantis/"},
+  {d:"2026-12-31",h:"20h",t:"Red Veillon 27 – Radisson Red Campinas",l:"Radisson Red · Av. Júlio de Mesquita, 705, Cambuí",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/ceia-de-reveillon-2027-em-campinas-e-regiao-hoteis-jantares-especiais-e-vinicola-para-a-virada/"},
+  {d:"2026-12-31",h:"21h",t:"Réveillon 2027 – Vitória Hotel Concept",l:"Vitória Hotel Concept · Av. José de Sousa Campos, 425, Nova Campinas",c:"Campinas",k:"festa",u:"https://campinas.com.br/agenda/ceia-de-reveillon-2027-em-campinas-e-regiao-hoteis-jantares-especiais-e-vinicola-para-a-virada/"},
+  {d:"2026-12-31",h:"20h",t:"Jantar de Réveillon com Angélica Aranha – Entre Taças",l:"Entre Taças Restaurante e Wine Bar · Rua Dr. Emílio Ribas, 1151, Cambuí",c:"Campinas",k:"pop",u:"https://campinas.com.br/agenda/ceia-de-reveillon-2027-em-campinas-e-regiao-hoteis-jantares-especiais-e-vinicola-para-a-virada/"},
+  {d:"2027-01-16",h:"",t:"Matanza Ritual",l:"Santo Rock Bar Campinas",c:"Campinas",k:"rock",u:"https://www.rocknoticias.com.br/matanza-ritual-anuncia-shows-em-campinas-e-santo-andre-nos-dias-16-e-17-de-janeiro-de-2027-180500.html"},
+  {d:"2027-01-22",h:"",t:"I Love Glee",l:"Esquina 225 · Rua Siqueira de Moraes, 225",c:"Jundiaí",k:"festa",u:"https://www.vibeindex.com.br/event/jundiai-sp-i-love-glee-jundiai-sp-jan-22-2027"},
+  {d:"2027-02-13",h:"",t:"Nosferotika",l:"Hangar 111 Music Bar · Rua Dr. José Roberto Basile Bonito, 111, Centro",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-nosferotika-em-jundiai-sp-feb-13-2027"},
+  {d:"2027-02-13",h:"",t:"Primeiro Rock do Ano",l:"Grêmio C.P. de Jundiaí · Rua Rangel Pestana, 334, Centro",c:"Jundiaí",k:"rock",u:"https://www.vibeindex.com.br/event/jundiai-sp-primeiro-rock-do-ano-feb-13-2027"},
+  // NOVOS – 20 dez (tarde)
+  {d:"2026-12-26",h:"22h",t:"Otaku Edition – Especial de Natal",l:"Woodstock Music Bar · Rua Erasmo Braga, 6, Jd. Chapadão",c:"Campinas",k:"festa",u:"https://www.sympla.com.br/evento/otaku-edition-especial-natal/3679899"},
+  {d:"2026-12-31",h:"19h",t:"Réveillon no Bar Flor da Lua – Toca do Saci e Viramundo",l:"Bar Flor da Lua · Rua Paula Bueno, 273, Taquaral",c:"Campinas",k:"samba",u:"https://www.sympla.com.br/evento/reveillon-no-bar-flor-da-lua/3682532"},
+  // NOVOS – 21 dez
+  {d:"2026-12-26",h:"20h",t:"Samba pra Lavar a Alma – 2ª edição com Samba de Barão",l:"Ruera Cervejaria (Beco de Barão) · Rua Manoel Antunes Novo, 338, Barão Geraldo",c:"Campinas",k:"samba",u:"https://campinas.com.br/agenda/cervejaria-ruera-realiza-segunda-edicao-do-samba-pra-lavar-a-alma-em-barao-geraldo/"},
+  {d:"2027-02-06",h:"",t:"Ame Laroc Festival 2027 – Alesso e Max Styler (6 a 8/2)",l:"Laroc Club · Rod. Dom Pedro I, km 118, Lopes",c:"Valinhos",k:"festa",u:"https://www.songkick.com/festivals/3274732-ame-laroc/id/43467355-ame-laroc-festival-2027"},
+  // NOVOS – 21 dez (tarde)
+  {d:"2026-12-21",h:"19h",t:"Projeção mapeada de Natal na Igreja Matriz São Sebastião (até 24/12, às 19h e 21h)",l:"Paróquia São Sebastião · Rua Padre Manoel Guinaut, 81, Centro",c:"Valinhos",k:"cult",free:true,u:"https://campinas.com.br/agenda/espetaculo-de-projecao-mapeada-ilumina-fachada-da-igreja-matriz-sao-sebastiao-em-valinhos/"},
+  {d:"2026-12-26",h:"",t:"Bandá Saravá no Alma Grey Bowl",l:"Alma Grey Bowl · Rua Arlindo Carpino, 22, Novo Taquaral",c:"Campinas",k:"festa",u:"https://www.vibeindex.com.br/event/campinas-sp-banda-sarava-no-alma-grey-bowl-26-12-dec-27-2026"},
+  // NOVOS – 22 dez
+  {d:"2026-12-26",h:"20h",t:"VOLAC e Barja – noite de tech house no CAOS",l:"CAOS · Rua Luiz Otávio, 2995, Pq. Rural Fazenda Santa Cândida",c:"Campinas",k:"festa",u:"https://topingressos.com.br/volac-caos-campinas-2026/"},
+  {d:"2026-12-31",h:"19h",t:"Réveillon de Piracicaba no Engenho Central",l:"Grande Pátio do Parque do Engenho Central · Av. Dr. Maurice Allain, 454, Vila Rezende",c:"Piracicaba",k:"festa",free:true,u:"https://www.piranot.com.br/2026/12/21/noticias/brasil/estado-sao-paulo/interior/rmp/piracicaba-noticias/engenho-central-de-piracicaba-vai-sediar-festa-de-reveillon-no-dia-31/"},
+  {d:"2026-12-31",h:"22h",t:"Réveillon Golden Hall 2027 – Kleber e Danilo, Grupo NL e convidados",l:"Golden Hall",c:"Piracicaba",k:"sert",u:"https://piraturismo.com.br/blog/eventos-de-natal-e-reveillon-em-piracicaba-e-regiao"},
+  {d:"2027-02-04",h:"",t:"Hirax, Rattus e Armadilha",l:"Studio Mirage Eventos",c:"Limeira",k:"rock",u:"https://www.songkick.com/concerts/43494305-hirax-at-studio-mirage-eventos"},
+  {d:"2027-01-23",h:"",t:"Lima Anime Geek",l:"Estação Ferroviária de Limeira",c:"Limeira",k:"cult",u:"https://www.agitobrasil.com.br/agito/limeira-sp/geek/estacao-ferroviaria-de-limeira-lima-anime-geek-75937"},
+  {d:"2027-01-09",h:"21h",t:"Beatles 4ever – O Sonho Não Acabou",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"rock",p:"a partir de R$ 50",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/beatles-4ever-o-sonho-nao-acabou/"},
+  {d:"2027-01-12",h:"19h",t:"O Recém-Nascido, com Pedro Cardoso (sessões às 19h e 21h)",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"cult",p:"a partir de R$ 50",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/o-recem-nascido-pedro-cardoso/"},
+  {d:"2027-01-21",h:"21h",t:"Os Perrengues do Mallandro – Sergio Mallandro",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"cult",p:"a partir de R$ 50",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/os-perrengues-do-mallandro-sergio-mallandro/"},
+  {d:"2027-01-24",h:"18h",t:"Renato Albani – Salve-se Quem Puder",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"cult",p:"a partir de R$ 90",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/renato-albani-salve-se-quem-puder/"},
+  {d:"2027-01-30",h:"21h30",t:"Pink Floyd Experience",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"rock",p:"a partir de R$ 80",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/pink-floyd-experience/"},
+  {d:"2027-02-12",h:"21h30",t:"Thiago Ventura – novo show",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"cult",p:"a partir de R$ 60",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/thiago-ventura-novo-show/"},
+  {d:"2027-02-20",h:"21h30",t:"Bon Jovi Experience",l:"Teatro Oficina do Estudante Iguatemi · Av. Iguatemi, 777, 3º piso do Iguatemi Campinas",c:"Campinas",k:"rock",p:"a partir de R$ 80",u:"https://www.teatrooficinadoestudante.com.br/espetaculos/bon-jovi-experience/"},
+];
+// ==== EVENTS END ====
+const UPDATED = "22 dez 2026";
+
+const NCAT = { comida:{n:"Comida",c:"var(--food)"}, promo:{n:"Promoção",c:"var(--acc)"}, noticia:{n:"Notícia",c:"var(--pop)"} };
+let ntab = "all", nall = false;
+const dm = s => { const d=pd(s); return `${d.getDate()} ${MES[d.getMonth()]}`; };
+
+function renderNews(){
+  let n = NEWS.filter(x=>!x.ate || pd(x.ate) >= TODAY);
+  const el = document.getElementById("news");
+  if(!n.length){ el.innerHTML=""; return; }
+  const tabs = [["all","Tudo"],["comida","🍔 Comida"],["promo","🏷️ Promoções"],["noticia","📰 Notícias"]];
+  if(ntab!=="all") n = n.filter(x=>x.cat===ntab);
+  n.sort((a,b)=>(b.feat?1:0)-(a.feat?1:0) || (b.pub||"").localeCompare(a.pub||""));
+  const total = n.length; if(!nall) n = n.slice(0,4);
+  el.innerHTML = `<div class="sec-h"><h2>📰 Notícias da RMC</h2><small>atualizado ${UPDATED}</small></div>
+    <div class="ntabs">${tabs.map(([k,l])=>`<button class="ntab${ntab===k?" on":""}" data-nt="${k}">${l}</button>`).join("")}</div>
+    <div class="ngrid">${n.length? n.map((x,i)=>{ const c=NCAT[x.cat]||NCAT.noticia;
+      return `<article class="nc${i===0&&ntab==="all"?" feat":""}" style="--c:${c.c}">
+        <span class="kick">${c.n}${x.ate?` · <span class="valid">até ${dm(x.ate)}</span>`:""}</span>
+        <h3>${esc(x.t)}</h3><p>${esc(x.x)}</p>
+        <div class="byline"><span>${esc(x.src||"")}${x.pub?` · ${dm(x.pub)}`:""}</span>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">Ler mais →</a>`:""}</div>
+      </article>`;}).join("") : `<div class="empty">Nada nesta seção hoje.</div>`}</div>
+    ${total>4?`<div style="text-align:center;margin-top:12px"><button class="btn ghost" id="nmore">${nall?"Mostrar menos":`Ver todas as notícias (${total})`}</button></div>`:""}`;
+  el.querySelectorAll("[data-nt]").forEach(b=>b.onclick=()=>{ ntab=b.dataset.nt; nall=false; renderNews(); });
+  const nm=document.getElementById("nmore"); if(nm) nm.onclick=()=>{ nall=!nall; renderNews(); };
+}
+
+function renderWeek(){
+  const end = new Date(TODAY); end.setDate(end.getDate()+7);
+  const evs = all().filter(e=>pd(e.d)<=end);
+  const el = document.getElementById("week");
+  if(!evs.length){ el.innerHTML=""; return; }
+  el.innerHTML = `<div class="sec-h"><h2>🔥 Rolando nos próximos dias</h2><small>${evs.length} eventos em 7 dias</small></div>
+    <div class="strip">${evs.map(e=>{ const cat=CATS[e.k]||CATS.festa; const d=pd(e.d);
+      const lbl = e.d===iso(TODAY)?"Hoje":d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+" "+d.getDate()+"/"+(d.getMonth()+1);
+      return `<a href="${esc(e.u||"#")}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" class="wk" style="--c:${cat.c}">
+        <div class="when" style="color:${cat.c}">${lbl}${e.h?" · "+esc(e.h):""}</div><h4>${esc(e.t)}</h4><p>📍 ${esc(e.c)} · ${esc(e.l)}</p></a>`;}).join("")}</div>`;
+  el.querySelectorAll(".wk").forEach((a,i)=>{ a.style.setProperty("--c",(CATS[evs[i].k]||CATS.festa).c); });
+}
+
+const LS = "rolermc_custom";
+const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch(e){ return []; } };
+const save = a => { try { localStorage.setItem(LS, JSON.stringify(a)); } catch(e){} };
+let custom = load();
+
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const iso = d => d.toISOString().slice(0,10);
+const pd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+const st = { month:"all", cat:"all", city:"all", q:"", date:"", fav:false, free:false };
+
+// ---- Favoritos ----
+const FK = "rolermc_favs";
+let favs = new Set((()=>{ try { return JSON.parse(localStorage.getItem(FK)) || []; } catch(e){ return []; } })());
+const saveFavs = () => { try { localStorage.setItem(FK, JSON.stringify([...favs])); } catch(e){} };
+const eid = e => e.id || (e.d+"|"+e.t);
+
+// ---- Compartilhar / agenda ----
+const p2 = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`;
+function gcal(e){
+  const m = (e.h||"").match(/(\d{1,2})h(\d{2})?/);
+  let dates;
+  if(m){ const s = pd(e.d); s.setHours(+m[1], +(m[2]||0)); const en = new Date(s.getTime()+3*3600e3);
+    const f = d => `${ymd(d)}T${p2(d.getHours())}${p2(d.getMinutes())}00`; dates = f(s)+"/"+f(en); }
+  else { const n = pd(e.d); n.setDate(n.getDate()+1); dates = ymd(pd(e.d))+"/"+ymd(n); }
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+"&dates="+dates+
+    "&ctz=America/Sao_Paulo&location="+encodeURIComponent(e.l+", "+e.c+" - SP")+"&details="+encodeURIComponent((e.u?"Mais informações: "+e.u+"\n":"")+"Via Rolê RMC");
+}
+function shareText(e){
+  const d = pd(e.d);
+  return `🎉 *${e.t}*\n📅 ${d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}${e.h?" · "+e.h:""}\n📍 ${e.l} – ${e.c}`+
+    `${e.free?"\n💸 Entrada grátis":e.p?"\n💸 "+e.p:""}${e.u?"\n🔗 "+e.u:""}\n\nVi no Rolê RMC 👊`;
+}
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),2200); }
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); toast("Copiado! É só colar no WhatsApp 👍"); }
+  catch(e){ const d=document.getElementById("copyDlg"); const ta=d.querySelector("textarea"); ta.value=txt; try{ d.showModal(); }catch(_){ d.setAttribute("open",""); } ta.select(); }
+}
+
+// ---- Mapa ----
+const COORD = {"Campinas":[-22.906,-47.061],"Hortolândia":[-22.858,-47.220],"Sumaré":[-22.822,-47.267],"Americana":[-22.739,-47.331],
+  "Santa Bárbara d'Oeste":[-22.754,-47.414],"Nova Odessa":[-22.780,-47.296],"Paulínia":[-22.761,-47.154],"Jaguariúna":[-22.705,-46.985],
+  "Valinhos":[-22.971,-46.996],"Vinhedo":[-23.030,-46.975],"Indaiatuba":[-23.090,-47.218],"Holambra":[-22.633,-47.056],"Cosmópolis":[-22.646,-47.196],
+  "Monte Mor":[-22.946,-47.316],"Pedreira":[-22.742,-46.901],"Piracicaba":[-22.725,-47.649],"Limeira":[-22.565,-47.401],"Jundiaí":[-23.186,-46.884],
+  "Itatiba":[-23.006,-46.839],"Itupeva":[-23.153,-47.058],"Mogi Mirim":[-22.432,-46.958],"Águas de São Pedro":[-22.598,-47.873]};
+const MX = lon => (lon+47.75)/0.98*600, MY = lat => (-22.40-lat)/0.85*480;
+function renderMap(evs){
+  const el = document.getElementById("map");
+  const cnt = {}; evs.forEach(e=>{ cnt[e.c]=(cnt[e.c]||0)+1; });
+  const pts = Object.entries(cnt).filter(([c])=>COORD[c]);
+  const hub = COORD["Campinas"];
+  el.innerHTML = `<div class="sec-h"><h2>🗺️ Mapa da região</h2><small>toque numa cidade para filtrar</small></div>
+  <div class="mapbox"><svg viewBox="0 0 600 510" role="img" aria-label="Mapa de eventos por cidade">
+    ${Object.entries(COORD).map(([c,[la,lo]])=>`<line x1="${MX(hub[1])}" y1="${MY(hub[0])}" x2="${MX(lo)}" y2="${MY(la)}" class="road"/>`).join("")}
+    ${Object.entries(COORD).filter(([c])=>!cnt[c]).map(([c,[la,lo]])=>`<circle cx="${MX(lo)}" cy="${MY(la)}" r="3" class="dot0"/><text x="${MX(lo)}" y="${MY(la)+18}" class="lbl0">${c}</text>`).join("")}
+    ${pts.map(([c,n])=>{ const [la,lo]=COORD[c]; const r=13+Math.sqrt(n)*5; const on=st.city===c;
+      return `<g class="city${on?" on":""}" data-city="${esc(c)}"><circle cx="${MX(lo)}" cy="${MY(la)}" r="${r}"/><text x="${MX(lo)}" y="${MY(la)+6}" class="num">${n}</text><text x="${MX(lo)}" y="${MY(la)+r+18}" class="lbl">${esc(c)}</text></g>`;}).join("")}
+  </svg>${st.city!=="all"?`<button class="btn ghost" id="clrCity" style="margin-top:8px">Mostrar todas as cidades</button>`:""}</div>`;
+  el.querySelectorAll("[data-city]").forEach(g=>g.onclick=()=>{ st.city = st.city===g.dataset.city?"all":g.dataset.city; render(); document.getElementById("list").scrollIntoView({behavior:"smooth"}); });
+  const b = document.getElementById("clrCity"); if(b) b.onclick=()=>{ st.city="all"; render(); };
+}
+
+function all(){ return [...BASE, ...custom.map(e=>({...e,mine:true}))]
+  .filter(e => pd(e.d) >= TODAY)
+  .sort((a,b)=> a.d.localeCompare(b.d) || (a.h||"").localeCompare(b.h||"")); }
+
+function chips(){
+  const evs = all();
+  const months = [...new Set(evs.map(e=>e.d.slice(0,7)))];
+  const m = document.getElementById("months");
+  m.innerHTML = "";
+  const mk = (lbl,val,key,el,dot) => { const b=document.createElement("button");
+    b.className="chip"+(st[key]===val?" on":""); b.innerHTML=(dot?`<span class="dot" style="background:${dot}"></span>`:"")+lbl;
+    b.onclick=()=>{ st[key]=val; if(key==="month") st.date=""; document.getElementById("date").value=st.date; render(); }; el.appendChild(b); };
+  mk("Tudo","all","month",m);
+  mk("Este fim de semana","wk","month",m);
+  months.forEach(k=>{ const [y,mm]=k.split("-"); mk(`${MES[+mm-1]} ${y.slice(2)}`,k,"month",m); });
+  const c = document.getElementById("cats"); c.innerHTML="";
+  mk("Todos os tipos","all","cat",c);
+  Object.entries(CATS).forEach(([k,v])=> mk(v.n,k,"cat",c,v.c));
+  const qk = document.getElementById("quick"); qk.innerHTML="";
+  const tg = (lbl,key) => { const b=document.createElement("button"); b.className="chip"+(st[key]?" on":""); b.textContent=lbl; b.onclick=()=>{ st[key]=!st[key]; render(); }; qk.appendChild(b); };
+  tg(`⭐ Meus favoritos (${evs.filter(e=>favs.has(eid(e))).length})`,"fav");
+  tg("💸 Só grátis","free");
+  const sel = document.getElementById("city");
+  const cities = [...new Set([...evs.map(e=>e.c), ...PLACES.map(p=>p.c)])].sort();
+  sel.innerHTML = `<option value="all">Todas as cidades</option>` + cities.map(x=>`<option ${st.city===x?"selected":""}>${x}</option>`).join("");
+}
+
+function weekend(){
+  const d = new Date(TODAY); const dow = d.getDay();
+  const fri = new Date(d); fri.setDate(d.getDate() + ((5-dow+7)%7) - (dow===6?7:0) - (dow===0?7:0));
+  const sun = new Date(fri); sun.setDate(fri.getDate()+2);
+  return [iso(fri), iso(sun)];
+}
+
+// ---- Onde ir ----
+const PCAT = { balada:{n:"🪩 Baladas",c:"var(--festa)"}, bar:{n:"🍺 Bares",c:"var(--sert)"}, restaurante:{n:"🍽️ Restaurantes",c:"var(--food)"}, padaria:{n:"🥐 Padarias",c:"var(--samba)"} };
+const pst = { k:"balada", bairro:"all", all:false };
+function renderPlaces(){
+  const el = document.getElementById("places");
+  let ps = PLACES.filter(p=>p.k===pst.k);
+  const pcities = [...new Set(PLACES.map(p=>p.c))].sort((a,b)=>a==="Campinas"?-1:b==="Campinas"?1:a.localeCompare(b));
+  const city = pcities.includes(st.city) ? st.city : "all";
+  if(city!=="all") ps = ps.filter(p=>p.c===city);
+  const bairros = city==="all" ? [] : [...new Set(ps.map(p=>p.b).filter(Boolean).flatMap(b=>b.split(" / ")))].sort();
+  if(pst.bairro!=="all" && bairros.includes(pst.bairro)) ps = ps.filter(p=>(p.b||"").includes(pst.bairro)); else pst.bairro="all";
+  const total = ps.length; if(!pst.all) ps = ps.slice(0,6);
+  const c = PCAT[pst.k].c;
+  el.innerHTML = `<div class="sec-h"><h2>📍 Onde ir</h2><small>baladas, bares, restaurantes e padarias</small></div>
+    <div class="ntabs">${Object.entries(PCAT).map(([k,v])=>`<button class="ntab${pst.k===k?" on":""}" data-pk="${k}">${v.n}</button>`).join("")}</div>
+    <div class="row" style="margin-bottom:8px">${["all",...pcities].map(c=>`<button class="chip${city===c?" on":""}" data-pc="${esc(c)}">${c==="all"?"🏙️ Todas as cidades":esc(c)}</button>`).join("")}</div>
+    ${bairros.length>1?`<div class="row" style="margin-bottom:12px">${["all",...bairros].map(b=>`<button class="chip${pst.bairro===b?" on":""}" data-pb="${esc(b)}" style="font-size:12px;padding:6px 12px">${b==="all"?"Todos os bairros":esc(b)}</button>`).join("")}</div>`:""}
+    ${ps.length?"":`<div class="empty">Ainda não temos ${PCAT[pst.k].n.split(" ")[1].toLowerCase()} cadastrados em ${esc(city)}. O guia vai crescendo com as atualizações.</div>`}
+    <div class="ngrid">${ps.map(p=>`<article class="nc" style="--c:${c}">
+      <span class="kick">${esc(p.b?p.b+" · "+p.c:p.c)}</span>
+      <h3>${esc(p.n)}</h3><p>${esc(p.x)}</p>
+      ${p.tags&&p.tags.length?`<div style="display:flex;flex-wrap:wrap;gap:5px">${p.tags.map(t=>`<span class="ptag">${esc(t)}</span>`).join("")}</div>`:""}
+      <div class="byline"><a href="https://www.google.com/maps/search/${encodeURIComponent(p.n+", "+(p.end?p.end+", ":"")+(p.b?p.b+", ":"")+p.c+" SP")}" target="_blank" rel="noopener">📍 Como chegar</a>${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener" style="color:var(--mut);font-weight:600">Fonte ↗</a>`:""}</div>
+    </article>`).join("")}</div>
+    ${total>6?`<div style="text-align:center;margin-top:12px"><button class="btn ghost" id="pmore">${pst.all?"Mostrar menos":`Ver todos (${total})`}</button></div>`:""}`;
+  el.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{ pst.k=b.dataset.pk; pst.bairro="all"; pst.all=false; renderPlaces(); });
+  el.querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>{ pst.bairro=b.dataset.pb; renderPlaces(); });
+  el.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{ st.city=b.dataset.pc; pst.bairro="all"; pst.all=false; render(); });
+  const pm=document.getElementById("pmore"); if(pm) pm.onclick=()=>{ pst.all=!pst.all; renderPlaces(); };
+}
+
+const IDX = {};
+function render(){
+  chips();
+  if(typeof renderWeek==="function") renderWeek();
+  let evs = all();
+  if(st.date) evs = evs.filter(e=>e.d===st.date);
+  else if(st.month==="wk"){ const [a,b]=weekend(); evs = evs.filter(e=>e.d>=a&&e.d<=b); }
+  else if(st.month!=="all") evs = evs.filter(e=>e.d.startsWith(st.month));
+  if(st.cat!=="all") evs = evs.filter(e=>e.k===st.cat);
+  if(st.fav) evs = evs.filter(e=>favs.has(eid(e)));
+  if(st.free) evs = evs.filter(e=>e.free);
+  if(st.q){ const q=st.q.toLowerCase(); evs = evs.filter(e=>(e.t+" "+e.l+" "+e.c).toLowerCase().includes(q)); }
+  renderMap(evs);
+  if(typeof renderPlaces==="function" && document.getElementById("places")) renderPlaces();
+  if(st.city!=="all") evs = evs.filter(e=>e.c===st.city);
+  document.getElementById("count").textContent = `${evs.length} evento${evs.length===1?"":"s"}`;
+  document.getElementById("rodeoNote").style.display = (st.cat==="all"||st.cat==="rodeio")?"block":"none";
+  const L = document.getElementById("list");
+  if(!evs.length){ L.innerHTML = st.fav ? `<div class="empty">Você ainda não favoritou nada.<br>Toque na ⭐ de um evento para guardar aqui.</div>` : `<div class="empty">Nada encontrado com esses filtros.<br>Tente outro mês, tipo ou cidade.</div>`; return; }
+  const by = {}; evs.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
+  L.innerHTML = Object.entries(by).map(([d,list])=>{
+    const dt = pd(d);
+    const wd = dt.toLocaleDateString("pt-BR",{weekday:"long"});
+    const isT = d===iso(TODAY);
+    return `<section class="day"><div class="dayhead"><span class="dnum">${dt.getDate()}</span><span class="dtxt">${MES[dt.getMonth()]} · ${wd}</span>${isT?'<span class="today">HOJE</span>':''}</div>`+
+      list.map(e=>{ const cat=CATS[e.k]||CATS.festa; const id=eid(e); const fv=favs.has(id); IDX[id]=e;
+        return `<article class="ev" style="--c:${cat.c}">
+          <h3>${esc(e.t)}</h3>
+          <div style="display:flex;gap:6px;align-items:start"><span class="tag">${cat.n.split(" /")[0]}</span>
+            <button class="star${fv?" on":""}" data-fav="${esc(id)}" aria-label="Favoritar">${fv?"★":"☆"}</button></div>
+          <div class="meta" style="grid-column:1/-1">📍 <b>${esc(e.c)}</b> · ${esc(e.l)}${e.h?` · 🕘 ${esc(e.h)}`:""}${e.free?' · <span class="free">Grátis</span>':e.p?` · 💸 ${esc(e.p)}`:""}</div>
+          <div class="acts">
+            <a class="act wa" href="https://wa.me/?text=${encodeURIComponent(shareText(e))}" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="act" data-copy="${esc(id)}">Copiar</button>
+            <a class="act" href="${gcal(e)}" target="_blank" rel="noopener">📅 Agenda</a>
+            <a class="act" href="https://www.google.com/maps/search/${encodeURIComponent(e.l+", "+e.c+" SP")}" target="_blank" rel="noopener">📍 Como chegar</a>
+            ${e.u?`<a class="act" href="${esc(e.u)}" target="_blank" rel="noopener">Detalhes ↗</a>`:""}
+            ${e.mine?`<button class="act" data-del="${e.id}">Remover</button>`:""}
+          </div></article>`;}).join("")+`</section>`;
+  }).join("");
+  L.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ custom = custom.filter(x=>x.id!==b.dataset.del); save(custom); render(); });
+  L.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{ const id=b.dataset.fav; if(favs.has(id)){ favs.delete(id); toast("Removido dos favoritos"); } else { favs.add(id); toast("⭐ Salvo nos favoritos"); } saveFavs(); render(); });
+  L.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(shareText(IDX[b.dataset.copy])));
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+document.getElementById("q").oninput = e=>{ st.q=e.target.value.trim(); render(); };
+document.getElementById("city").onchange = e=>{ st.city=e.target.value; render(); };
+document.getElementById("date").onchange = e=>{ st.date=e.target.value; if(st.date) st.month="all"; render(); };
+const dlg = document.getElementById("dlg");
+document.getElementById("kSel").innerHTML = Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+document.getElementById("addBtn").onclick = ()=>{ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } };
+document.getElementById("cancel").onclick = ()=> dlg.close();
+document.getElementById("f").onsubmit = ev=>{ ev.preventDefault(); const fd = Object.fromEntries(new FormData(ev.target));
+  custom.push({...fd, id:"c"+Date.now()}); save(custom); ev.target.reset(); dlg.close(); render(); };
+document.getElementById("upd").textContent = UPDATED;
+renderNews();
+render();
+</script>
+
+<script>
+(function(){
+  var inApp = /RoleRMCApp/.test(navigator.userAgent);
+  var sp = document.getElementById('splash');
+  var seen = false; try { seen = sessionStorage.getItem('splash') === '1'; sessionStorage.setItem('splash','1'); } catch(e){}
+  setTimeout(function(){ sp.classList.add('off'); setTimeout(function(){ sp.remove(); }, 600); }, seen ? 0 : 1400);
+  if (!inApp && /Android/i.test(navigator.userAgent)) { var g = document.getElementById('getapp'); if (g) g.style.display = 'flex'; }
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>

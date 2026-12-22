@@ -1,0 +1,50 @@
+name: App Android (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: SDK Android 36
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+
+      - name: Compilar
+        run: gradle -p android --no-daemon assembleDebug
+
+      - name: Renomear arquivos
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/RoleRMC.apk
+
+      - name: Publicar versão
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Rolê RMC 1.${{ github.run_number }}
+          make_latest: "true"
+          body: |
+            📲 **Instalar no celular (Android):** baixe o `RoleRMC.apk` abaixo e abra o arquivo.
+            Se o Android perguntar, permita instalar apps desta fonte.
+
+            Criado por **lobato.tecnologia**.
+          files: |
+            out/RoleRMC.apk
